@@ -1,0 +1,289 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-display: "Cinzel", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-hand: "Caveat", cursive;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    width: 100%;
+    overflow: hidden;
+  }
+
+  html {
+    font-family: var(--font-sans);
+  }
+
+  body {
+    background-color: #070a14;
+    color: #f5efe6;
+  }
+}
+
+/* 3D Book Perspective & Flip Helpers */
+.book-perspective {
+  perspective: 2200px;
+}
+
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+/* Warm antique book paper surface with subtle grain */
+.book-paper {
+  background-color: #f6efe0;
+  background-image:
+    radial-gradient(rgba(139, 106, 43, 0.06) 1px, transparent 0),
+    linear-gradient(135deg, #fbf6eb 0%, #f3ead6 55%, #ebe0c8 100%);
+  background-size: 22px 22px, 100% 100%;
+  color: #2b2119;
+  -webkit-font-smoothing: auto;
+  -moz-osx-font-smoothing: auto;
+  text-rendering: optimizeLegibility;
+}
+
+/* Hardcover midnight-indigo velvet/leather texture */
+.leather-cover {
+  background-color: #131830;
+  background-image:
+    radial-gradient(circle at 25% 20%, rgba(232, 198, 125, 0.14), transparent 55%),
+    radial-gradient(circle at 80% 85%, rgba(230, 168, 184, 0.08), transparent 50%),
+    linear-gradient(145deg, #1b2242 0%, #10152b 55%, #0a0d1c 100%);
+}
+
+/* Deep plum-indigo woven fabric/linen reading table */
+.linen-table {
+  background-color: #191426;
+  background-image:
+    radial-gradient(circle at 50% 45%, rgba(110, 86, 150, 0.16) 0%, rgba(25, 20, 38, 0.72) 55%, rgba(10, 8, 18, 0.96) 100%),
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.018) 0px,
+      rgba(255, 255, 255, 0.018) 1px,
+      transparent 1px,
+      transparent 4px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.016) 0px,
+      rgba(255, 255, 255, 0.016) 1px,
+      transparent 1px,
+      transparent 4px
+    );
+}
+
+/* Romantic dusky-plum woven linen endpaper for opening pages (Ex Libris & Sumário) */
+.endpaper-plum {
+  background-color: #35274a;
+  background-image:
+    radial-gradient(circle at 50% 28%, rgba(232, 198, 125, 0.14), transparent 55%),
+    radial-gradient(circle at 50% 85%, rgba(196, 108, 128, 0.14), transparent 55%),
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.03) 0px,
+      rgba(255, 255, 255, 0.03) 1px,
+      transparent 1px,
+      transparent 4px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.025) 0px,
+      rgba(255, 255, 255, 0.025) 1px,
+      transparent 1px,
+      transparent 4px
+    ),
+    linear-gradient(155deg, #43325c 0%, #322447 52%, #241936 100%);
+  color: #faf5ec;
+}
+
+/* Soft pearlescent ivory-blush bookcloth cover */
+.linen-cover {
+  background-color: #f6efe4;
+  background-image:
+    radial-gradient(circle at 28% 22%, rgba(255, 255, 255, 0.38), transparent 58%),
+    radial-gradient(circle at 82% 85%, rgba(230, 168, 184, 0.2), transparent 52%),
+    repeating-linear-gradient(
+      0deg,
+      rgba(139, 106, 43, 0.025) 0px,
+      rgba(139, 106, 43, 0.025) 1px,
+      transparent 1px,
+      transparent 3px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(139, 106, 43, 0.02) 0px,
+      rgba(139, 106, 43, 0.02) 1px,
+      transparent 1px,
+      transparent 3px
+    ),
+    linear-gradient(145deg, #fbf6ee 0%, #f3e8d9 58%, #eadbc7 100%);
+  color: #2f2320;
+  -webkit-font-smoothing: auto;
+  -moz-osx-font-smoothing: auto;
+  text-rendering: optimizeLegibility;
+}
+
+@keyframes gentleSway {
+  0%,
+  100% {
+    transform: rotate(-1.5deg);
+  }
+  50% {
+    transform: rotate(1.8deg);
+  }
+}
+
+@keyframes candleFlicker {
+  0%,
+  100% {
+    transform: scale(1) translateY(0);
+    opacity: 0.92;
+  }
+  50% {
+    transform: scale(1.08, 1.14) translateY(-1px);
+    opacity: 1;
+  }
+}
+
+@keyframes waterShimmer {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scaleX(0.96);
+  }
+  50% {
+    opacity: 0.72;
+    transform: scaleX(1.04);
+  }
+}
+
+@keyframes fairyGlow {
+  0%,
+  100% {
+    opacity: 0.75;
+    transform: scale(0.95);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+
+@keyframes fireflyFloat {
+  0%,
+  100% {
+    transform: translate(0px, 0px);
+    opacity: 0.3;
+  }
+  50% {
+    transform: translate(8px, -14px);
+    opacity: 0.95;
+  }
+}
+
+@keyframes ribbonSheen {
+  0% {
+    transform: translateX(-140%) skewX(-24deg);
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.55;
+  }
+  42% {
+    transform: translateX(260%) skewX(-24deg);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(260%) skewX(-24deg);
+    opacity: 0;
+  }
+}
+
+.animate-sway {
+  animation: gentleSway 6.5s ease-in-out infinite;
+  transform-origin: top center;
+}
+
+.animate-candle {
+  animation: candleFlicker 2.2s ease-in-out infinite;
+  transform-origin: center bottom;
+}
+
+.animate-water {
+  animation: waterShimmer 4.5s ease-in-out infinite;
+}
+
+.animate-fairy {
+  animation: fairyGlow 3.2s ease-in-out infinite;
+}
+
+.animate-firefly {
+  animation: fireflyFloat 5.5s ease-in-out infinite;
+}
+
+.animate-ribbon-sheen {
+  animation: ribbonSheen 5.5s ease-in-out infinite;
+}
+
+/* Spine gutter shadows so open pages curve naturally into the binding */
+.spine-shadow-left {
+  background: linear-gradient(
+    to left,
+    rgba(43, 33, 25, 0.22) 0%,
+    rgba(43, 33, 25, 0.08) 6%,
+    rgba(43, 33, 25, 0) 18%
+  );
+}
+
+.spine-shadow-right {
+  background: linear-gradient(
+    to right,
+    rgba(43, 33, 25, 0.24) 0%,
+    rgba(43, 33, 25, 0.09) 6%,
+    rgba(43, 33, 25, 0) 18%
+  );
+}
+
+/* Subtle lined notebook paper for blank future pages */
+.lined-paper {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent,
+    transparent 27px,
+    rgba(139, 106, 43, 0.18) 28px
+  );
+}
+
+/* Custom subtle scrollbar inside pages on smaller screens */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(139, 106, 43, 0.35);
+  border-radius: 9999px;
+}
