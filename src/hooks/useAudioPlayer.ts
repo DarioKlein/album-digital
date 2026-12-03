@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 
 interface UseAudioPlayerOptions {
   src: string;
+  readingSrc?: string;
   autoPlay?: boolean;
   targetVolume?: number;
   fadeInSeconds?: number;
@@ -67,12 +68,15 @@ function analyzeSfxTrim(buffer: AudioBuffer, maxDurationSec: number): DecodedSfx
  */
 export function useAudioPlayer({
   src,
+  readingSrc,
   autoPlay = true,
   targetVolume = 0.45,
   fadeInSeconds = 2.4,
   fadeOutSeconds = 3.2,
 }: UseAudioPlayerOptions) {
   const audioRef = useRef<HTMLAudioElement | null>(null);
+  const readingAudioRef = useRef<HTMLAudioElement | null>(null);
+  const activeTrackRef = useRef<'intro' | 'reading'>('intro');
   const ctxRef = useRef<AudioContext | null>(null);
   const sfxBuffersRef = useRef<(DecodedSfx | null)[]>([null, null, null, null]);
   const sfxLoadingRef = useRef(false);
@@ -82,14 +86,24 @@ export function useAudioPlayer({
   const intervalRef = useRef<number | null>(null);
   const rafRef = useRef<number | null>(null);
   const fadeOutRafRef = useRef<number | null>(null);
+  const switchTimerRef = useRef<number | null>(null);
 
   const isPlayingRef = useRef(false);
   const userPausedRef = useRef(false);
   const autoPausedForReadingRef = useRef(false);
   const resumeStartRef = useRef<number | null>(null);
+  const resumeDurationRef = useRef<number>(1.2);
 
   const [isPlaying, setIsPlaying] = useState(false);
   const [hasTrack, setHasTrack] = useState(true);
+  const [activeTrack, setActiveTrack] = useState<'intro' | 'reading'>('intro');
+
+  const getActiveAudio = useCallback(() => {
+    if (activeTrackRef.current === 'reading' && readingAudioRef.current) {
+      return readingAudioRef.current;
+    }
+    return audioRef.current;
+  }, []);
 
   const getAudioContext = useCallback(() => {
     try {
@@ -143,6 +157,13 @@ export function useAudioPlayer({
     }
   }, [getAudioContext]);
 
+  const clearSwitchTimer = useCallback(() => {
+    if (switchTimerRef.current !== null) {
+      window.clearTimeout(switchTimerRef.current);
+      switchTimerRef.current = null;
+    }
+  }, []);
+
   const stopFadeOut = useCallback(() => {
     if (fadeOutRafRef.current !== null) {
       cancelAnimationFrame(fadeOutRafRef.current);
@@ -161,7 +182,7 @@ export function useAudioPlayer({
     stopVolumeLoop();
 
     const tick = () => {
-      const audio = audioRef.current;
+      const audio = getActiveAudio();
       if (!audio || !isPlayingRef.current || audio.paused) {
         rafRef.current = null;
         return;
@@ -177,7 +198,7 @@ export function useAudioPlayer({
 
       if (resumeStartRef.current !== null) {
         const elapsed = (performance.now() - resumeStartRef.current) / 1000;
-        const resumeDuration = 1.2;
+        const resumeDuration = resumeDurationRef.current;
         if (elapsed < resumeDuration) {
           const t = Math.max(0, Math.min(1, elapsed / resumeDuration));
           vol = Math.min(vol, targetVolume * t * t * (3 - 2 * t));
@@ -199,23 +220,27 @@ export function useAudioPlayer({
     };
 
     rafRef.current = requestAnimationFrame(tick);
-  }, [fadeInSeconds, fadeOutSeconds, stopVolumeLoop, targetVolume]);
+  }, [fadeInSeconds, fadeOutSeconds, getActiveAudio, stopVolumeLoop, targetVolume]);
 
   const startTrackPlayback = useCallback(
-    async (fromBeginning = false) => {
-      const audio = audioRef.current;
+    async (fromBeginning = false, customFadeInSec?: number) => {
+      const audio = getActiveAudio();
       if (!audio) return false;
 
-      stopFadeOut();
       autoPausedForReadingRef.current = false;
 
       if (fromBeginning) {
         audio.currentTime = 0;
         audio.volume = 0;
-      } else if (audio.currentTime < fadeInSeconds) {
-        audio.volume = 0;
+        if (customFadeInSec !== undefined) {
+          resumeDurationRef.current = customFadeInSec;
+          resumeStartRef.current = performance.now();
+        } else {
+          resumeStartRef.current = null;
+        }
       } else {
         audio.volume = 0;
+        resumeDurationRef.current = customFadeInSec ?? 1.2;
         resumeStartRef.current = performance.now();
       }
 
@@ -229,7 +254,7 @@ export function useAudioPlayer({
         return false;
       }
     },
-    [fadeInSeconds, startVolumeLoop, stopFadeOut]
+    [getActiveAudio, startVolumeLoop]
   );
 
   useEffect(() => {
@@ -247,7 +272,14 @@ export function useAudioPlayer({
     };
 
     const handleEnded = () => {
-      if (userPausedRef.current || autoPausedForReadingRef.current || !audioRef.current) return;
+      if (
+        userPausedRef.current ||
+        autoPausedForReadingRef.current ||
+        activeTrackRef.current !== 'intro' ||
+        !audioRef.current
+      ) {
+        return;
+      }
       audio.volume = 0;
       audio.currentTime = 0;
       resumeStartRef.current = null;
@@ -267,6 +299,44 @@ export function useAudioPlayer({
     audio.addEventListener('error', handleError);
     audio.addEventListener('ended', handleEnded);
     audioRef.current = audio;
+
+    // Pré-carrega também a música de leitura (ex.: Perfect), se fornecida
+    let readingAudio: HTMLAudioElement | null = null;
+    const handleReadingEnded = () => {
+      if (
+        userPausedRef.current ||
+        activeTrackRef.current !== 'reading' ||
+        !readingAudioRef.current
+      ) {
+        return;
+      }
+      const rAudio = readingAudioRef.current;
+      rAudio.volume = 0;
+      rAudio.currentTime = 0;
+      resumeStartRef.current = null;
+      rAudio
+        .play()
+        .then(() => {
+          isPlayingRef.current = true;
+          setIsPlaying(true);
+          startVolumeLoop();
+        })
+        .catch(() => {
+          isPlayingRef.current = false;
+          setIsPlaying(false);
+        });
+    };
+
+    if (readingSrc) {
+      readingAudio = new Audio(readingSrc);
+      readingAudio.preload = 'auto';
+      readingAudio.loop = false;
+      readingAudio.volume = 0;
+      readingAudio.addEventListener('ended', handleReadingEnded);
+      readingAudioRef.current = readingAudio;
+    } else {
+      readingAudioRef.current = null;
+    }
 
     let detachUnlockListeners = () => {};
 
@@ -303,12 +373,18 @@ export function useAudioPlayer({
 
     return () => {
       detachUnlockListeners();
+      clearSwitchTimer();
       stopFadeOut();
       stopVolumeLoop();
       audio.removeEventListener('error', handleError);
       audio.removeEventListener('ended', handleEnded);
       audio.pause();
       audioRef.current = null;
+      if (readingAudio) {
+        readingAudio.removeEventListener('ended', handleReadingEnded);
+        readingAudio.pause();
+        readingAudioRef.current = null;
+      }
       isPlayingRef.current = false;
       sfxLoadingRef.current = false;
       sfxBuffersRef.current = [null, null, null, null];
@@ -319,7 +395,17 @@ export function useAudioPlayer({
         oldCtx.close().catch(() => {});
       }
     };
-  }, [autoPlay, preloadPageSfx, src, startTrackPlayback, startVolumeLoop, stopFadeOut, stopVolumeLoop]);
+  }, [
+    autoPlay,
+    clearSwitchTimer,
+    preloadPageSfx,
+    readingSrc,
+    src,
+    startTrackPlayback,
+    startVolumeLoop,
+    stopFadeOut,
+    stopVolumeLoop,
+  ]);
 
   const playGentleChime = useCallback(
     (freq: number, duration = 1.4, vol = 0.04) => {
@@ -362,19 +448,17 @@ export function useAudioPlayer({
   }, []);
 
   /**
-   * Abaixa a música suavemente até 0 e pausa (usado quando o álbum abre totalmente).
+   * Abaixa suavemente o volume de um elemento de áudio específico até 0 e pausa.
    */
-  const fadeOutAndPause = useCallback(
-    (durationSeconds = 1.8) => {
-      autoPausedForReadingRef.current = true;
-      stopAmbientFallback();
-      stopVolumeLoop();
+  const fadeOutElement = useCallback(
+    (audio: HTMLAudioElement | null, durationSeconds: number, onDone?: () => void) => {
       stopFadeOut();
-
-      const audio = audioRef.current;
-      if (!audio || audio.paused || !isPlayingRef.current) {
-        isPlayingRef.current = false;
-        setIsPlaying(false);
+      if (!audio || audio.paused || audio.volume <= 0.001) {
+        if (audio) {
+          audio.pause();
+          audio.volume = 0;
+        }
+        onDone?.();
         return;
       }
 
@@ -393,14 +477,108 @@ export function useAudioPlayer({
           fadeOutRafRef.current = null;
           audio.pause();
           audio.volume = 0;
-          isPlayingRef.current = false;
-          setIsPlaying(false);
+          onDone?.();
         }
       };
 
       fadeOutRafRef.current = requestAnimationFrame(step);
     },
-    [stopAmbientFallback, stopFadeOut, stopVolumeLoop]
+    [stopFadeOut]
+  );
+
+  /**
+   * Abaixa a música suavemente até 0 e pausa.
+   */
+  const fadeOutAndPause = useCallback(
+    (durationSeconds = 1.8) => {
+      clearSwitchTimer();
+      autoPausedForReadingRef.current = true;
+      stopAmbientFallback();
+      stopVolumeLoop();
+
+      const audio = getActiveAudio();
+      if (!audio || audio.paused || !isPlayingRef.current) {
+        isPlayingRef.current = false;
+        setIsPlaying(false);
+        return;
+      }
+
+      fadeOutElement(audio, durationSeconds, () => {
+        isPlayingRef.current = false;
+        setIsPlaying(false);
+      });
+    },
+    [clearSwitchTimer, fadeOutElement, getActiveAudio, stopAmbientFallback, stopVolumeLoop]
+  );
+
+  /**
+   * Transição suave ao abrir o álbum:
+   * abaixa `Chuva de Arroz` suavemente até pausar e inicia `Perfect` com fade-in delicado.
+   */
+  const switchToReadingMusic = useCallback(
+    (fadeOutSec = 1.8, fadeInSec = 2.6) => {
+      clearSwitchTimer();
+      stopAmbientFallback();
+      stopVolumeLoop();
+
+      activeTrackRef.current = 'reading';
+      setActiveTrack('reading');
+
+      const introAudio = audioRef.current;
+      const readingAudio = readingAudioRef.current;
+
+      fadeOutElement(introAudio, fadeOutSec, () => {
+        if (userPausedRef.current || !readingAudio) {
+          isPlayingRef.current = false;
+          setIsPlaying(false);
+        }
+      });
+
+      if (!userPausedRef.current && readingAudio) {
+        const overlapDelayMs = Math.round(fadeOutSec * 450);
+        switchTimerRef.current = window.setTimeout(() => {
+          switchTimerRef.current = null;
+          if (activeTrackRef.current !== 'reading' || userPausedRef.current) return;
+          startTrackPlayback(true, fadeInSec);
+        }, overlapDelayMs);
+      }
+    },
+    [clearSwitchTimer, fadeOutElement, startTrackPlayback, stopAmbientFallback, stopVolumeLoop]
+  );
+
+  /**
+   * Transição suave ao voltar para a tela inicial:
+   * abaixa `Perfect` suavemente até pausar e retoma `Chuva de Arroz` com fade-in.
+   */
+  const switchToIntroMusic = useCallback(
+    (fadeOutSec = 1.0, fadeInSec = 1.8) => {
+      clearSwitchTimer();
+      stopAmbientFallback();
+      stopVolumeLoop();
+
+      activeTrackRef.current = 'intro';
+      setActiveTrack('intro');
+
+      const readingAudio = readingAudioRef.current;
+      const introAudio = audioRef.current;
+
+      fadeOutElement(readingAudio, fadeOutSec, () => {
+        if (userPausedRef.current || !introAudio) {
+          isPlayingRef.current = false;
+          setIsPlaying(false);
+        }
+      });
+
+      if (!userPausedRef.current && hasTrack && introAudio) {
+        const overlapDelayMs = Math.round(fadeOutSec * 400);
+        switchTimerRef.current = window.setTimeout(() => {
+          switchTimerRef.current = null;
+          if (activeTrackRef.current !== 'intro' || userPausedRef.current) return;
+          startTrackPlayback(false, fadeInSec);
+        }, overlapDelayMs);
+      }
+    },
+    [clearSwitchTimer, fadeOutElement, hasTrack, startTrackPlayback, stopAmbientFallback, stopVolumeLoop]
   );
 
   /**
@@ -408,18 +586,17 @@ export function useAudioPlayer({
    * caso o usuário não tenha pausado manualmente.
    */
   const resumeIntroMusic = useCallback(async () => {
-    if (userPausedRef.current || isPlayingRef.current) return;
-    if (hasTrack && audioRef.current) {
-      await startTrackPlayback(false);
-    }
-  }, [hasTrack, startTrackPlayback]);
+    switchToIntroMusic(1.0, 1.8);
+  }, [switchToIntroMusic]);
 
   const toggle = useCallback(async () => {
+    clearSwitchTimer();
     if (isPlayingRef.current) {
       userPausedRef.current = true;
       stopFadeOut();
       stopVolumeLoop();
       audioRef.current?.pause();
+      readingAudioRef.current?.pause();
       stopAmbientFallback();
       isPlayingRef.current = false;
       setIsPlaying(false);
@@ -428,7 +605,8 @@ export function useAudioPlayer({
 
     userPausedRef.current = false;
 
-    if (hasTrack && audioRef.current) {
+    const targetAudio = getActiveAudio();
+    if (hasTrack && targetAudio) {
       const started = await startTrackPlayback(false);
       if (started) return;
       setHasTrack(false);
@@ -437,14 +615,24 @@ export function useAudioPlayer({
     startAmbientFallback();
     isPlayingRef.current = true;
     setIsPlaying(true);
-  }, [hasTrack, startAmbientFallback, startTrackPlayback, stopAmbientFallback, stopFadeOut, stopVolumeLoop]);
+  }, [
+    clearSwitchTimer,
+    getActiveAudio,
+    hasTrack,
+    startAmbientFallback,
+    startTrackPlayback,
+    stopAmbientFallback,
+    stopFadeOut,
+    stopVolumeLoop,
+  ]);
 
   const startIfIdle = useCallback(async () => {
     if (isPlayingRef.current || userPausedRef.current || autoPausedForReadingRef.current) return;
-    if (hasTrack && audioRef.current) {
+    const targetAudio = getActiveAudio();
+    if (hasTrack && targetAudio) {
       await startTrackPlayback(false);
     }
-  }, [hasTrack, startTrackPlayback]);
+  }, [getActiveAudio, hasTrack, startTrackPlayback]);
 
   /**
    * Reproduz um trecho de um dos 4 AudioBuffers com fade-out limpo no final
@@ -716,10 +904,13 @@ export function useAudioPlayer({
   return {
     isPlaying,
     hasTrack,
+    activeTrack,
     toggle,
     startIfIdle,
     fadeOutAndPause,
     resumeIntroMusic,
+    switchToReadingMusic,
+    switchToIntroMusic,
     playRibbonUntie,
     playBookRise,
     playBookOpen,

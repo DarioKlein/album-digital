@@ -63,9 +63,9 @@ export function WaxLetterBookPage({
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0 }}
-              className="flex h-full w-full flex-col rounded-xl border border-[#9E7732]/40 bg-[#FFFDF8]/85 p-3.5 shadow-inner 2xl:p-5"
+              className="flex h-full min-h-0 w-full flex-col rounded-xl border border-[#9E7732]/40 bg-[#FFFDF8]/85 p-3.5 shadow-inner 2xl:p-5"
             >
-              <div className="flex items-center justify-between border-b border-[#9E7732]/20 pb-1.5">
+              <div className="flex shrink-0 items-center justify-between border-b border-[#9E7732]/20 pb-1.5">
                 <span className="font-serif text-xs font-semibold uppercase tracking-widest text-[#8B6A2B]">
                   {letter.dateLabel}
                 </span>
@@ -79,13 +79,16 @@ export function WaxLetterBookPage({
                 </button>
               </div>
 
-              <div className="mt-2.5 flex-1 space-y-2 overflow-hidden font-serif text-[12.5px] leading-[1.42] text-[#2B2119] 2xl:mt-3.5 2xl:space-y-3 2xl:text-[15px] 2xl:leading-[1.58]">
+              <div
+                data-scrollable="true"
+                className="mt-2.5 min-h-0 flex-1 space-y-2 overflow-y-auto overscroll-contain pr-1.5 font-serif text-[12.5px] leading-[1.42] text-[#2B2119] 2xl:mt-3.5 2xl:space-y-3 2xl:text-[15px] 2xl:leading-[1.58]"
+              >
                 {letter.paragraphs.map((p, i) => (
                   <p key={i}>{p}</p>
                 ))}
               </div>
 
-              <div className="mt-2 border-t border-[#9E7732]/20 pt-1.5 text-right">
+              <div className="mt-2 shrink-0 border-t border-[#9E7732]/20 pt-1.5 text-right">
                 <p className="font-serif text-xs italic text-[#6D563B]">
                   {letter.signature}
                 </p>
@@ -239,7 +242,7 @@ export function ReasonsBookPage({
             Pequenas razões
           </p>
           <h2 className="mt-0.5 font-serif text-2xl font-bold text-[#2B2119]">
-            Motivos que eu te amo
+            Por que eu te amo
           </h2>
           <BookDivider className="my-2" />
         </div>

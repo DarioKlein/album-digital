@@ -140,7 +140,10 @@ export function App() {
   }>({ active: false, moved: false, startX: 0, startY: 0, origPanX: 0, origPanY: 0 });
   const suppressNextClickRef = useRef(false);
 
-  const audio = useAudioPlayer({ src: albumData.couple.music.src });
+  const audio = useAudioPlayer({
+    src: albumData.couple.music.src,
+    readingSrc: albumData.couple.readingMusic.src,
+  });
 
   // Smooth spring parallax for the ballroom background
   const rawX = useMotionValue(0);
@@ -362,7 +365,7 @@ export function App() {
 
     const t2 = window.setTimeout(() => {
       setPhase('open');
-      audio.fadeOutAndPause(1.8);
+      audio.switchToReadingMusic(1.8, 2.6);
       handleChangeSheet(1);
     }, 2050);
 
@@ -379,7 +382,7 @@ export function App() {
     mobilePageRef.current = 0;
     setMobilePage(0);
     setPhase('intro');
-    audio.resumeIntroMusic();
+    audio.switchToIntroMusic(1.0, 1.8);
     if (!isMobile) {
       scaleMV.jump(1);
       yMV.jump(introY);
@@ -753,6 +756,7 @@ export function App() {
         const delta = e.deltaY < 0 ? 0.15 : -0.15;
         applyZoom(zoom + delta);
       } else if (zoom > 1) {
+        if ((e.target as HTMLElement | null)?.closest('[data-scrollable="true"]')) return;
         setPan((prev) => clampPan(prev.x - e.deltaX * 0.8, prev.y - e.deltaY * 0.8, zoom));
       }
     };
@@ -874,7 +878,11 @@ export function App() {
         <SoundControl
           isPlaying={audio.isPlaying}
           hasTrack={audio.hasTrack}
-          songTitle={albumData.couple.music.title}
+          songTitle={
+            audio.activeTrack === 'reading'
+              ? albumData.couple.readingMusic.title
+              : albumData.couple.music.title
+          }
           onToggle={audio.toggle}
         />
       </motion.div>
@@ -1160,7 +1168,11 @@ export function App() {
         <SoundControl
           isPlaying={audio.isPlaying}
           hasTrack={audio.hasTrack}
-          songTitle={albumData.couple.music.title}
+          songTitle={
+            audio.activeTrack === 'reading'
+              ? albumData.couple.readingMusic.title
+              : albumData.couple.music.title
+          }
           onToggle={audio.toggle}
         />
       </motion.footer>
