@@ -74,7 +74,7 @@ const SPREAD_LABELS = [
   'Páginas 23–24 · Polaroides (Parte 2)',
   'Páginas 25–26 · Carta · Abra Quando',
   'Páginas 27–28 · Motivos · Surpresas',
-  'Páginas 29–30 · Encerramento · 2027',
+  'Páginas 29–30 · Encerramento · Futuro',
   'Contracapa',
 ];
 
@@ -109,7 +109,7 @@ const MOBILE_PAGE_LABELS = [
   'Página 27 · Motivos',
   'Página 28 · Surpresas',
   'Página 29 · Encerramento',
-  'Página 30 · 2027 & Futuro',
+  'Página 30 · Nosso Futuro',
   'Contracapa',
 ];
 
@@ -142,7 +142,8 @@ export function App() {
 
   const audio = useAudioPlayer({
     src: albumData.couple.music.src,
-    readingSrc: albumData.couple.readingMusic.src,
+    title: albumData.couple.music.title,
+    readingPlaylist: albumData.couple.readingPlaylist,
   });
 
   // Smooth spring parallax for the ballroom background
@@ -878,11 +879,7 @@ export function App() {
         <SoundControl
           isPlaying={audio.isPlaying}
           hasTrack={audio.hasTrack}
-          songTitle={
-            audio.activeTrack === 'reading'
-              ? albumData.couple.readingMusic.title
-              : albumData.couple.music.title
-          }
+          songTitle={audio.currentSongTitle}
           onToggle={audio.toggle}
         />
       </motion.div>
@@ -1168,11 +1165,7 @@ export function App() {
         <SoundControl
           isPlaying={audio.isPlaying}
           hasTrack={audio.hasTrack}
-          songTitle={
-            audio.activeTrack === 'reading'
-              ? albumData.couple.readingMusic.title
-              : albumData.couple.music.title
-          }
+          songTitle={audio.currentSongTitle}
           onToggle={audio.toggle}
         />
       </motion.footer>

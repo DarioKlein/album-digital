@@ -81,20 +81,34 @@ export function WaxLetterBookPage({
 
               <div
                 data-scrollable="true"
-                className="mt-2.5 min-h-0 flex-1 space-y-2 overflow-y-auto overscroll-contain pr-1.5 font-serif text-[12.5px] leading-[1.42] text-[#2B2119] 2xl:mt-3.5 2xl:space-y-3 2xl:text-[15px] 2xl:leading-[1.58]"
+                className="mt-2.5 min-h-0 flex-1 space-y-2.5 overflow-y-auto overscroll-contain pr-2 font-serif text-[12.5px] leading-[1.52] text-[#2B2119] 2xl:mt-3.5 2xl:space-y-3.5 2xl:text-[15px] 2xl:leading-[1.64]"
               >
                 {letter.paragraphs.map((p, i) => (
-                  <p key={i}>{p}</p>
+                  <p
+                    key={i}
+                    className={
+                      i === 0
+                        ? 'font-hand text-xl font-bold text-[#7A561A] 2xl:text-2xl'
+                        : 'text-justify hyphens-auto'
+                    }
+                  >
+                    {p}
+                  </p>
                 ))}
               </div>
 
-              <div className="mt-2 shrink-0 border-t border-[#9E7732]/20 pt-1.5 text-right">
-                <p className="font-serif text-xs italic text-[#6D563B]">
-                  {letter.signature}
-                </p>
-                <p className="font-hand text-xl font-bold text-[#8B6A2B]">
-                  {couple.giverName}
-                </p>
+              <div className="mt-2 flex shrink-0 items-end justify-between border-t border-[#9E7732]/20 pt-1.5">
+                <span className="text-[9.5px] italic text-[#8B6A2B]/80">
+                  Deslize para ler toda a carta
+                </span>
+                <div className="text-right">
+                  <p className="font-serif text-xs italic text-[#6D563B]">
+                    {letter.signature}
+                  </p>
+                  <p className="font-hand text-xl font-bold leading-tight text-[#8B6A2B]">
+                    {couple.giverName}
+                  </p>
+                </div>
               </div>
             </motion.div>
           )}
@@ -144,7 +158,7 @@ export function OpenWhenBookPage({
                   animate={{ opacity: 1, scale: 1, y: 0 }}
                   exit={{ opacity: 0, scale: 0.92, y: 12 }}
                   onClick={(e) => e.stopPropagation()}
-                  className="book-paper relative w-full max-w-md rounded-2xl border-2 border-[#C9A04F] p-6 shadow-2xl"
+                  className="book-paper relative w-full max-w-lg rounded-2xl border-2 border-[#C9A04F] p-6 shadow-2xl sm:p-7"
                 >
                   <button
                     type="button"
@@ -157,11 +171,17 @@ export function OpenWhenBookPage({
                   <span className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#8B6A2B]">
                     {selected.tag}
                   </span>
-                  <h3 className="mt-1 font-serif text-2xl font-bold text-[#2B2119]">
+                  <h3 className="mt-1 pr-6 font-serif text-2xl font-bold leading-tight text-[#2B2119]">
                     {selected.prompt}
                   </h3>
-                  <p className="mt-3 font-serif text-base leading-relaxed text-[#3A2C20]">
-                    {selected.message}
+                  <BookDivider className="my-3" />
+                  <div className="max-h-[60vh] space-y-3 overflow-y-auto pr-1 font-serif text-[15px] leading-relaxed text-[#3A2C20] sm:text-base">
+                    {selected.message.split('\n\n').map((paragraph, idx) => (
+                      <p key={idx}>{paragraph}</p>
+                    ))}
+                  </div>
+                  <p className="mt-4 text-right font-hand text-xl text-[#5A4738]">
+                    Com todo o meu amor, {albumData.couple.giverName}
                   </p>
                 </motion.div>
               </motion.div>

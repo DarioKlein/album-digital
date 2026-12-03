@@ -1,8 +1,15 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 
+export interface MusicTrack {
+  src: string;
+  title: string;
+}
+
 interface UseAudioPlayerOptions {
   src: string;
+  title?: string;
   readingSrc?: string;
+  readingPlaylist?: MusicTrack[];
   autoPlay?: boolean;
   targetVolume?: number;
   fadeInSeconds?: number;
@@ -68,14 +75,18 @@ function analyzeSfxTrim(buffer: AudioBuffer, maxDurationSec: number): DecodedSfx
  */
 export function useAudioPlayer({
   src,
+  title = 'Trilha sonora',
   readingSrc,
+  readingPlaylist,
   autoPlay = true,
   targetVolume = 0.45,
   fadeInSeconds = 2.4,
   fadeOutSeconds = 3.2,
 }: UseAudioPlayerOptions) {
   const audioRef = useRef<HTMLAudioElement | null>(null);
-  const readingAudioRef = useRef<HTMLAudioElement | null>(null);
+  const readingAudiosRef = useRef<HTMLAudioElement[]>([]);
+  const readingTracksRef = useRef<MusicTrack[]>([]);
+  const readingIndexRef = useRef<number>(0);
   const activeTrackRef = useRef<'intro' | 'reading'>('intro');
   const ctxRef = useRef<AudioContext | null>(null);
   const sfxBuffersRef = useRef<(DecodedSfx | null)[]>([null, null, null, null]);
@@ -97,10 +108,12 @@ export function useAudioPlayer({
   const [isPlaying, setIsPlaying] = useState(false);
   const [hasTrack, setHasTrack] = useState(true);
   const [activeTrack, setActiveTrack] = useState<'intro' | 'reading'>('intro');
+  const [readingTrackIndex, setReadingTrackIndex] = useState(0);
 
   const getActiveAudio = useCallback(() => {
-    if (activeTrackRef.current === 'reading' && readingAudioRef.current) {
-      return readingAudioRef.current;
+    if (activeTrackRef.current === 'reading') {
+      const currentReading = readingAudiosRef.current[readingIndexRef.current];
+      if (currentReading) return currentReading;
     }
     return audioRef.current;
   }, []);
@@ -300,43 +313,62 @@ export function useAudioPlayer({
     audio.addEventListener('ended', handleEnded);
     audioRef.current = audio;
 
-    // Pré-carrega também a música de leitura (ex.: Perfect), se fornecida
-    let readingAudio: HTMLAudioElement | null = null;
-    const handleReadingEnded = () => {
-      if (
-        userPausedRef.current ||
-        activeTrackRef.current !== 'reading' ||
-        !readingAudioRef.current
-      ) {
-        return;
-      }
-      const rAudio = readingAudioRef.current;
-      rAudio.volume = 0;
-      rAudio.currentTime = 0;
-      resumeStartRef.current = null;
-      rAudio
-        .play()
-        .then(() => {
-          isPlayingRef.current = true;
-          setIsPlaying(true);
-          startVolumeLoop();
-        })
-        .catch(() => {
-          isPlayingRef.current = false;
-          setIsPlaying(false);
-        });
-    };
+    // Pré-carrega a playlist de leitura (ex.: Perfect → Die With A Smile → Chuva de Arroz)
+    const resolvedPlaylist: MusicTrack[] =
+      readingPlaylist && readingPlaylist.length > 0
+        ? readingPlaylist
+        : readingSrc
+          ? [{ src: readingSrc, title: 'Leitura' }]
+          : [];
 
-    if (readingSrc) {
-      readingAudio = new Audio(readingSrc);
-      readingAudio.preload = 'auto';
-      readingAudio.loop = false;
-      readingAudio.volume = 0;
-      readingAudio.addEventListener('ended', handleReadingEnded);
-      readingAudioRef.current = readingAudio;
-    } else {
-      readingAudioRef.current = null;
-    }
+    readingTracksRef.current = resolvedPlaylist;
+    readingIndexRef.current = 0;
+    setReadingTrackIndex(0);
+
+    const readingEntries: { el: HTMLAudioElement; onEnded: () => void }[] = resolvedPlaylist.map(
+      (track, idx) => {
+        const el = new Audio(track.src);
+        el.preload = 'auto';
+        el.loop = false;
+        el.volume = 0;
+
+        const onEnded = () => {
+          if (
+            userPausedRef.current ||
+            activeTrackRef.current !== 'reading' ||
+            readingIndexRef.current !== idx ||
+            readingAudiosRef.current.length === 0
+          ) {
+            return;
+          }
+          const nextIdx = (idx + 1) % readingAudiosRef.current.length;
+          readingIndexRef.current = nextIdx;
+          setReadingTrackIndex(nextIdx);
+          const nextAudio = readingAudiosRef.current[nextIdx];
+          if (!nextAudio) return;
+
+          nextAudio.volume = 0;
+          nextAudio.currentTime = 0;
+          resumeStartRef.current = null;
+          nextAudio
+            .play()
+            .then(() => {
+              isPlayingRef.current = true;
+              setIsPlaying(true);
+              startVolumeLoop();
+            })
+            .catch(() => {
+              isPlayingRef.current = false;
+              setIsPlaying(false);
+            });
+        };
+
+        el.addEventListener('ended', onEnded);
+        return { el, onEnded };
+      }
+    );
+
+    readingAudiosRef.current = readingEntries.map((entry) => entry.el);
 
     let detachUnlockListeners = () => {};
 
@@ -380,11 +412,12 @@ export function useAudioPlayer({
       audio.removeEventListener('ended', handleEnded);
       audio.pause();
       audioRef.current = null;
-      if (readingAudio) {
-        readingAudio.removeEventListener('ended', handleReadingEnded);
-        readingAudio.pause();
-        readingAudioRef.current = null;
-      }
+      readingEntries.forEach(({ el, onEnded }) => {
+        el.removeEventListener('ended', onEnded);
+        el.pause();
+      });
+      readingAudiosRef.current = [];
+      readingTracksRef.current = [];
       isPlayingRef.current = false;
       sfxLoadingRef.current = false;
       sfxBuffersRef.current = [null, null, null, null];
@@ -399,6 +432,7 @@ export function useAudioPlayer({
     autoPlay,
     clearSwitchTimer,
     preloadPageSfx,
+    readingPlaylist,
     readingSrc,
     src,
     startTrackPlayback,
@@ -513,7 +547,8 @@ export function useAudioPlayer({
 
   /**
    * Transição suave ao abrir o álbum:
-   * abaixa `Chuva de Arroz` suavemente até pausar e inicia `Perfect` com fade-in delicado.
+   * abaixa `Chuva de Arroz` suavemente até pausar e inicia a playlist de leitura
+   * (Perfect → Die With A Smile → Chuva de Arroz em loop) com fade-in delicado.
    */
   const switchToReadingMusic = useCallback(
     (fadeOutSec = 1.8, fadeInSec = 2.6) => {
@@ -521,20 +556,28 @@ export function useAudioPlayer({
       stopAmbientFallback();
       stopVolumeLoop();
 
+      readingAudiosRef.current.forEach((el) => {
+        el.pause();
+        el.volume = 0;
+        el.currentTime = 0;
+      });
+      readingIndexRef.current = 0;
+      setReadingTrackIndex(0);
+
       activeTrackRef.current = 'reading';
       setActiveTrack('reading');
 
       const introAudio = audioRef.current;
-      const readingAudio = readingAudioRef.current;
+      const firstReadingAudio = readingAudiosRef.current[0] ?? null;
 
       fadeOutElement(introAudio, fadeOutSec, () => {
-        if (userPausedRef.current || !readingAudio) {
+        if (userPausedRef.current || !firstReadingAudio) {
           isPlayingRef.current = false;
           setIsPlaying(false);
         }
       });
 
-      if (!userPausedRef.current && readingAudio) {
+      if (!userPausedRef.current && firstReadingAudio) {
         const overlapDelayMs = Math.round(fadeOutSec * 450);
         switchTimerRef.current = window.setTimeout(() => {
           switchTimerRef.current = null;
@@ -548,7 +591,7 @@ export function useAudioPlayer({
 
   /**
    * Transição suave ao voltar para a tela inicial:
-   * abaixa `Perfect` suavemente até pausar e retoma `Chuva de Arroz` com fade-in.
+   * abaixa a faixa atual de leitura até pausar e retoma `Chuva de Arroz` com fade-in.
    */
   const switchToIntroMusic = useCallback(
     (fadeOutSec = 1.0, fadeInSec = 1.8) => {
@@ -556,13 +599,20 @@ export function useAudioPlayer({
       stopAmbientFallback();
       stopVolumeLoop();
 
+      const currentReadingAudio = readingAudiosRef.current[readingIndexRef.current] ?? null;
+      const introAudio = audioRef.current;
+
       activeTrackRef.current = 'intro';
       setActiveTrack('intro');
 
-      const readingAudio = readingAudioRef.current;
-      const introAudio = audioRef.current;
+      readingAudiosRef.current.forEach((el) => {
+        if (el !== currentReadingAudio) {
+          el.pause();
+          el.volume = 0;
+        }
+      });
 
-      fadeOutElement(readingAudio, fadeOutSec, () => {
+      fadeOutElement(currentReadingAudio, fadeOutSec, () => {
         if (userPausedRef.current || !introAudio) {
           isPlayingRef.current = false;
           setIsPlaying(false);
@@ -596,7 +646,7 @@ export function useAudioPlayer({
       stopFadeOut();
       stopVolumeLoop();
       audioRef.current?.pause();
-      readingAudioRef.current?.pause();
+      readingAudiosRef.current.forEach((el) => el.pause());
       stopAmbientFallback();
       isPlayingRef.current = false;
       setIsPlaying(false);
@@ -901,10 +951,18 @@ export function useAudioPlayer({
     playSfxSlice(idx, { volume: vol, playbackRate: rate });
   }, [pickNextPageTurnIndex, playSfxSlice]);
 
+  const currentSongTitle =
+    activeTrack === 'reading'
+      ? (readingTracksRef.current[readingTrackIndex]?.title ??
+        readingPlaylist?.[readingTrackIndex]?.title ??
+        title)
+      : title;
+
   return {
     isPlaying,
     hasTrack,
     activeTrack,
+    currentSongTitle,
     toggle,
     startIfIdle,
     fadeOutAndPause,

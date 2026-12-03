@@ -305,7 +305,7 @@ export function ClosingBookPage({
           />
         </div>
 
-        <p className="max-w-xs font-serif text-sm italic leading-relaxed text-[#3A2C20]">
+        <p className="max-w-[340px] font-serif text-[13px] italic leading-relaxed text-[#3A2C20] 2xl:text-sm">
           “{couple.closingMessage}”
         </p>
 
@@ -331,7 +331,7 @@ export function BlankFutureBookPage({
       <div className="lined-paper flex h-full flex-col items-center justify-center px-4 py-6 text-center">
         <div className="space-y-3">
           <p className="font-hand text-2xl text-[#5A4738]">
-            Páginas em branco reservadas para 2027, nosso casamento, nossos filhos e tudo o que Deus preparar para nós…
+            Páginas em branco reservadas para o nosso futuro — novas conquistas, o nosso casamento, nossos filhos e tudo o que Deus ainda vai escrever na nossa história…
           </p>
           <p className="text-[11px] italic text-[#7B5D28]">
             (A história continua todos os dias)

@@ -107,7 +107,7 @@ export const albumData = {
     dedication:
       'Para você, que transformou dias comuns nos capítulos mais bonitos da minha vida. Guardei neste livro a nossa história até aqui — página por página.',
     closingMessage:
-      'Deus abençoe por tudo, meu amor. Que venha 2027, vamos continuar firmes: meu primeiro emprego na área, sua faculdade, o nosso casamento, nossos filhos e tudo no momento que Deus preparar.',
+      'Do primeiro olhar em Cândido Mota até estes dois anos de história, cada risada, abraço e luta vencida provou que fomos feitos para caminhar juntos. Que venham as próximas fases — em 2027, meu primeiro emprego na área e a sua faculdade — e, lá na frente, no momento perfeito que Deus preparar, o nosso casamento, os nossos filhos e uma vida inteira lado a lado. Deus abençoe por tudo, meu amor.',
     music: {
       src: '/audio/chuva-de-arroz.mp3',
       title: 'Chuva de Arroz',
@@ -118,6 +118,23 @@ export const albumData = {
       title: 'Perfect',
       artist: 'Ed Sheeran',
     },
+    readingPlaylist: [
+      {
+        src: '/audio/perfect.mpeg',
+        title: 'Perfect',
+        artist: 'Ed Sheeran',
+      },
+      {
+        src: '/audio/die-with-smile.mp3',
+        title: 'Die With A Smile',
+        artist: 'Lady Gaga & Bruno Mars',
+      },
+      {
+        src: '/audio/chuva-de-arroz.mp3',
+        title: 'Chuva de Arroz',
+        artist: 'Luan Santana',
+      },
+    ],
   },
 
   coverPhoto: {
@@ -1356,14 +1373,21 @@ export const albumData = {
 
   letter: {
     title: 'Uma carta para você',
-    dateLabel: '07 de Dezembro · 2 Anos',
+    dateLabel: '07 de Dezembro · 2 Anos de Nós',
     paragraphs: [
-      'Meu amor,',
-      '2026 foi um ano difícil e cheio de provas para nós: a distância, a falta de tempo, o peso da minha faculdade, a sua correria nos vestibulares e as lutas que enfrentei na congregação. Em vários momentos eu quase parei — mas você foi a minha força e me deu a estrutura necessária para seguir firme.',
-      'Chegamos aos nossos 2 anos de namoro completos graças a Deus! Me perdoe por não ter dinheiro agora para comprar um super presente, mas fiz este livro com todo o meu coração para te mostrar o quanto eu te amo e o quanto o nosso relacionamento é importante para mim.',
-      'Creio que, se não estivéssemos juntos até agora, nada disso teria sido possível. Que venha 2027: vamos continuar lutando lado a lado pelo meu primeiro emprego na área, pela sua faculdade, pelo nosso casamento, pelos nossos filhos — confiando firmes de que tudo vai se encaixar no momento que Deus desejar. Deus abençoe por tudo!',
+      'Meu amor, minha princesa,',
+      'Hoje completamos dois anos de namoro — dois anos desde o dia em que colocamos nossas alianças e oficializamos aquilo que o meu coração já sabia muito antes. E, olhando para trás, para aquele 17 de dezembro de 2023 em Cândido Mota, eu sinceramente não consigo mais imaginar como seria a minha vida se o seu caminho nunca tivesse cruzado com o meu. Ela seria certamente mais cinza, mais lenta, mais vazia. Você chegou e trouxe cor para cantos da minha existência que eu nem sabia que precisavam de luz.',
+      'Eu queria conseguir colocar em palavras o tamanho exato do que eu sinto por você, mas a verdade é que nenhuma frase dá conta, e nenhum idioma inteiro guarda palavras suficientes para traduzir o que você significa para mim. Ainda assim, deixei o meu coração falar neste livro — porque o que nós vivemos merece ser lembrado, honrado e celebrado.',
+      'Obrigado por existir, Leonara. Obrigado por, entre tantas possibilidades e tantas pessoas neste mundo imenso, ter escolhido caminhar comigo e ter escolhido ficar. Obrigado por cada mensagem de bom dia que muda o rumo da minha manhã, por cada ligação no meio do dia só para dividir como foram as horas, por cada risada sincera — até das minhas piadas sem tanta graça. Obrigado por segurar a minha mão nos dias nublados, por chorar comigo quando o peso apertou e por vibrar comigo em cada pequena conquista como se fosse sua também.',
+      'Você é, sem sombra de dúvida, a pessoa mais incrível que eu já conheci. Eu me apaixono todos os dias pela sua força — essa capacidade rara de enfrentar qualquer desafio sem jamais perder a doçura. Me encanto com a sua inteligência, com a sensibilidade com que você enxerga o mundo, com a sua generosidade genuína e com o dom único que você tem de fazer quem está ao seu redor se sentir amado e especial. Eu sou prova viva disso todos os dias. Você carrega uma energia incomparável, daquelas que eu peço a Deus para ter ao meu lado até o meu último dia nesta terra.',
+      'Você brilha como estrela em noite clara — dessas que fazem a gente parar tudo e levantar os olhos para o céu só para admirar. Ilumina os meus dias como o sol ilumina a manhã, sem precisar de esforço algum, apenas por existir. E é rara e valiosa como um diamante: lapidada pela vida, firme nas provações e dona de um brilho que nada nem ninguém neste mundo consegue apagar. Que privilégio imenso o meu poder chamar você de meu amor.',
+      'E eu não poderia escrever esta carta sem olhar com gratidão para tudo o que vencemos em 2026. Foi um ano duro, cheio de provas silenciosas: a distância que tantas vezes apertou o peito, a falta de tempo, o cansaço da minha faculdade, a correria e a pressão dos seus vestibulares, e as lutas difíceis que enfrentei na congregação. Em vários momentos eu quase parei, quase deixei o desânimo vencer — mas foi Deus usando você, a sua fé, a sua paciência e o seu abraço que me deram a estrutura necessária para permanecer de pé. Se chegamos até aqui, foi porque lutamos juntos e nunca soltamos a mão um do outro.',
+      'Me perdoe por não ter condições agora de te dar um grande presente material à altura de tudo o que você merece. Mas eu construí cada página deste livro com a alma inteira, guardando nossas memórias, nossas fotos e os nossos sonhos, para que você nunca se esqueça do quanto é amada e do quanto o nosso relacionamento é o bem mais precioso que eu carrego.',
+      'Porque você merece ser celebrada não apenas no dia 7 de dezembro, mas em todos os dias comuns do calendário. Você merece flores sem motivo, palavras sinceras de carinho, proteção, respeito, fidelidade e alguém que olhe para você e a escolha de novo, todos os dias — nos dias fáceis e, principalmente, nos dias difíceis. É esse homem que eu me esforço para ser para você: hoje, amanhã e em todos os anos que ainda virão.',
+      'Que venha 2027 com fé renovada, para continuarmos lutando lado a lado pelas nossas conquistas mais próximas: o meu primeiro emprego na área e o início da sua tão sonhada faculdade. E que, lá na frente, no momento perfeito que Deus já desenhou para nós, possamos ver essa distância virar apenas lembrança antiga — celebrando o nosso casamento diante de Deus, construindo o nosso lar cheio de paz e recebendo os nossos filhos para contar a eles como começou a história mais bonita das nossas vidas.',
+      'Feliz dois anos de nós, minha princesa. Você é o melhor presente que Deus e a vida já colocaram nas minhas mãos. Eu te amo mais do que cabem em todas as páginas deste livro — eu te amo mil milhões, de todo o meu coração, hoje, amanhã e para sempre.',
     ],
-    signature: 'Com todo o meu amor,',
+    signature: 'Com todo o meu amor, hoje e sempre,',
   },
 
   openWhenLetters: [
@@ -1372,42 +1396,42 @@ export const albumData = {
       tag: 'Saudade',
       prompt: 'Abra quando estiver com saudade',
       message:
-        'Feche os olhos por cinco segundos e lembre do nosso último abraço. Mesmo quando a distância aperta, eu estou orando e pensando em você.',
+        'Se você abriu esta cartinha agora, provavelmente o coração apertou por causa da distância — e eu quero que você saiba que eu também sinto esse aperto quase todos os dias. A gente já provou o quanto dói ficar longe, como naquelas férias de julho em que você foi para o Sul ou nas semanas corridas em que o tempo parecia nunca sobrar.\n\nMas sabe o que me consola? A saudade só dói desse tamanho porque o que a gente vive junto é verdadeiro demais. Quando ela bater forte, fecha os olhos por alguns segundos e lembra do nosso último abraço apertado, da testa encostada, da paz que só existe quando estamos no mesmo lugar.\n\nMesmo longe dos seus olhos agora, você nunca sai dos meus pensamentos nem das minhas orações. Já estou contando os minutos para te puxar para perto de novo e matar essa saudade do jeito que a gente merece.',
     },
     {
       id: 'ow2',
       tag: 'Cansaço',
       prompt: 'Abra quando o dia for pesado',
       message:
-        'Você não precisa dar conta de tudo sozinha hoje. Respira fundo, descansa e deixa eu cuidar um pouquinho de você.',
+        'Amor, eu sei que têm dias em que o mundo parece pesado demais para os seus ombros — dias em que a cabeça não para, a pressão aperta, o cansaço vence e dá vontade de só silenciar tudo. Eu vi de perto o quanto você se cobra e o quanto lutou nos vestibulares e em cada responsabilidade dessa nova fase.\n\nQuero te lembrar de uma coisa muito importante: comigo você não precisa fingir que está tudo bem, nem precisa ser forte o tempo inteiro. Você pode baixar a guarda, chorar se precisar, falar tudo o que está entalado ou só ficar quietinha no meu abraço.\n\nRespira fundo, solta o peso de hoje e lembra que você nunca carrega nada sozinha. Enquanto eu estiver aqui, o meu ombro, o meu colo e a minha paciência vão ser sempre o seu lugar seguro para descansar.',
     },
     {
       id: 'ow3',
       tag: 'Alegria',
       prompt: 'Abra quando algo bom acontecer',
       message:
-        'Já estou comemorando com você daqui! Nada me deixa mais feliz do que ver você conquistando tudo o que merece.',
+        'Antes de qualquer coisa: que alegria imensa saber que hoje o seu coração está leve e sorrindo! Eu amo ver o brilho diferente que aparece nos seus olhos quando você me conta uma novidade boa — é uma das cenas mais bonitas da minha vida.\n\nGuarda esse momento com carinho, comemora de verdade e não diminui nenhuma conquista sua, por menor que pareça. Eu acompanho a sua caminhada desde os seus 15 anos e sei exatamente o quanto você se esforça, ora e merece cada porta que Deus abre para você.\n\nPode me ligar ou me mandar mensagem agora mesmo contando cada detalhe, porque não existe nada neste mundo que me dê mais orgulho do que celebrar a sua vida e vibrar com cada vitória sua ao seu lado.',
     },
     {
       id: 'ow4',
       tag: 'Fé',
       prompt: 'Abra quando precisar de força',
       message:
-        'Lembra daquela semana no Projeto Férias e de tudo o que já superamos juntos? Deus nunca nos abandonou e vai continuar nos sustentando.',
+        'Se hoje a caminhada parecer difícil e a dúvida tentar falar mais alto, para um instante e olha para trás comigo. Lembra de tudo o que enfrentamos em 2026: as lutas, a falta de tempo, o cansaço e os momentos em que eu mesmo quase parei — e Deus usou você para ser minha estrutura e me manter de pé.\n\nLembra também daquela semana abençoada no Projeto Férias em Cândido Mota, da paz que sentimos congregando juntos e de quantas vezes a mão de Deus nos sustentou exatamente quando parecia não haver saída. Ele nunca nos trouxe até aqui para nos deixar no meio do caminho.\n\nQuando as suas forças faltarem, apoia em mim e entrega tudo em oração. Eu estou dobrando os joelhos por você, pedindo a Deus que renove o seu ânimo, guarde o seu coração e te dê a certeza de que essa tempestade também vai passar.',
     },
     {
       id: 'ow5',
       tag: 'Carinho',
       prompt: 'Abra para lembrar o quanto é incrível',
       message:
-        'Você se tornou uma mulher espetacular, Leonara. Nunca duvide do seu brilho, da sua força e do bem imenso que você faz na minha vida.',
+        'Eu queria que, pelo menos por cinco minutos, você conseguisse se enxergar pelos meus olhos. Se você se visse do jeito que eu te vejo, nunca mais duvidaria do seu valor, da sua beleza ou da luz que você carrega.\n\nDesde aquele primeiro olhar na chácara em Cândido Mota, lá em dezembro de 2023, você transformou a minha vida de um jeito que eu nem sabia ser possível. Eu te admiro pela mulher espetacular que você se tornou aos 18 anos: doce, forte, fiel, carinhosa e dona de um coração que acolhe e levanta quem está por perto.\n\nNunca se esqueça de que você é amada nos detalhes — não só nos dias bonitos e arrumados, mas no seu jeitinho espontâneo, no seu riso, no seu cuidado e em tudo o que faz você ser exatamente a Leonara que eu escolheria mil vezes de novo.',
     },
     {
       id: 'ow6',
       tag: 'Futuro',
       prompt: 'Abra quando sonhar com a gente',
       message:
-        'Que venha 2027, sua faculdade, meu emprego na área, nosso casamento, nossos filhos e uma vida inteira construída no tempo de Deus.',
+        'Toda vez que eu paro para imaginar o nosso futuro, o meu coração se enche de paz. Penso em tudo o que ainda vamos viver a partir de 2027: eu conquistando meu primeiro emprego na área, você realizando o sonho da sua faculdade, nós dois comemorando cada degrau vencido depois de tanta luta.\n\nSonho com o dia em que a saudade não vai mais precisar dizer tchau no fim do encontro — com a nossa casa cheia de risada, de fé e de cuidado, com o dia do nosso casamento diante de Deus e com os nossos filhos correndo pela sala, ouvindo a história de como o papai e a mamãe se conheceram em Cândido Mota.\n\nTudo o que estamos plantando hoje com paciência, renúncia e oração vai florescer no tempo perfeito de Deus. O melhor da nossa história ainda está na frente — e eu mal posso esperar para viver cada capítulo dela de mãos dadas com você.',
     },
   ] satisfies OpenWhenItem[],
 
@@ -1566,5 +1590,5 @@ export const BOOK_TOC: TocEntry[] = [
   { roman: 'VII', title: 'O Céu da Nossa História', pagesLabel: 'p. 20', sheetIndex: 10, mobilePage: 20 },
   { roman: 'VIII', title: 'Álbum de Polaroides', pagesLabel: 'p. 21–24', sheetIndex: 11, mobilePage: 21 },
   { roman: 'IX', title: 'Carta de Amor & Abra Quando', pagesLabel: 'p. 25–26', sheetIndex: 13, mobilePage: 25 },
-  { roman: 'X', title: 'Motivos, Surpresas & 2027', pagesLabel: 'p. 27–30', sheetIndex: 14, mobilePage: 27 },
+  { roman: 'X', title: 'Motivos, Surpresas & Futuro', pagesLabel: 'p. 27–30', sheetIndex: 14, mobilePage: 27 },
 ];
