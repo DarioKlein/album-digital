@@ -4,12 +4,18 @@ import { ChevronLeft, ChevronRight, Mail, RotateCcw, Shuffle, X } from 'lucide-r
 import { albumData, type OpenWhenItem } from '../../../data/albumData';
 import { BookDivider, BookPageFrame } from '../BookOrnaments';
 
-export function WaxLetterBookPage() {
+export function WaxLetterBookPage({
+  side = 'left',
+  pageNumber = 19,
+}: {
+  side?: 'left' | 'right';
+  pageNumber?: number;
+}) {
   const [opened, setOpened] = useState(false);
   const { letter, couple } = albumData;
 
   return (
-    <BookPageFrame side="left" pageNumber={13} runningHeader="Carta de Amor">
+    <BookPageFrame side={side} pageNumber={pageNumber} runningHeader="Carta de Amor">
       <div className="flex h-full flex-col items-center justify-center">
         <AnimatePresence mode="wait">
           {!opened ? (
@@ -94,11 +100,17 @@ export function WaxLetterBookPage() {
   );
 }
 
-export function OpenWhenBookPage() {
+export function OpenWhenBookPage({
+  side = 'right',
+  pageNumber = 20,
+}: {
+  side?: 'left' | 'right';
+  pageNumber?: number;
+}) {
   const [selected, setSelected] = useState<OpenWhenItem | null>(null);
 
   return (
-    <BookPageFrame side="right" pageNumber={14} runningHeader="Cartinhas de Lembrança">
+    <BookPageFrame side={side} pageNumber={pageNumber} runningHeader="Cartinhas de Lembrança">
       <div className="space-y-3">
         <div className="text-center">
           <p className="text-[10px] uppercase tracking-[0.24em] text-[#8B6A2B]">
@@ -178,7 +190,13 @@ export function OpenWhenBookPage() {
   );
 }
 
-export function ReasonsBookPage() {
+export function ReasonsBookPage({
+  side = 'left',
+  pageNumber = 21,
+}: {
+  side?: 'left' | 'right';
+  pageNumber?: number;
+}) {
   const [idx, setIdx] = useState(0);
   const reasons = albumData.reasons;
 
@@ -192,7 +210,7 @@ export function ReasonsBookPage() {
   };
 
   return (
-    <BookPageFrame side="left" pageNumber={15} runningHeader="Motivos">
+    <BookPageFrame side={side} pageNumber={pageNumber} runningHeader="Motivos">
       <div className="flex h-full flex-col items-center justify-center space-y-5 text-center">
         <div>
           <p className="text-[10px] uppercase tracking-[0.24em] text-[#8B6A2B]">

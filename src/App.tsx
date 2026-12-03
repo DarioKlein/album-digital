@@ -38,7 +38,8 @@ import {
 } from './components/book/pages/CoverAndDedication';
 import {
   StoryChapterBookPage,
-  TimelineBookPage,
+  TimelineBeforeBookPage,
+  TimelineDatingBookPage,
 } from './components/book/pages/TimelineAndStory';
 import { ConstellationBookPage } from './components/book/pages/ConstellationBookPage';
 import { PolaroidsBookPage } from './components/book/pages/PolaroidsBookPage';
@@ -59,14 +60,20 @@ const ZOOM_STEPS = [1, 1.35, 1.75] as const;
 const SPREAD_LABELS = [
   'Capa',
   'Páginas 1–2 · Dedicatória & Sumário',
-  'Páginas 3–4 · Linha do Tempo & Cap. I',
-  'Páginas 5–6 · Cap. II & Cap. III',
-  'Páginas 7–8 · Cap. IV & O Céu de Nós',
-  'Páginas 9–10 · Polaroides (Parte 1)',
-  'Páginas 11–12 · Polaroides (Parte 2)',
-  'Páginas 13–14 · Carta & Abra Quando',
-  'Páginas 15–16 · Motivos & Surpresas',
-  'Páginas 17–18 · Encerramento',
+  'Páginas 3–4 · Nossa Linha do Tempo',
+  'Páginas 5–6 · Cap. I & Cap. II',
+  'Páginas 7–8 · Cap. III & Cap. IV',
+  'Páginas 9–10 · Cap. V & O Pedido ★',
+  'Páginas 11–12 · Cap. VII & Cap. VIII',
+  'Páginas 13–14 · 1 Ano & Virada na Chácara',
+  'Páginas 15–16 · Tirolesa, Projeto Férias & Copa',
+  'Páginas 17–18 · 18 Anos, Toya & Parque',
+  'Páginas 19–20 · 2 Anos ★ & O Céu de Nós',
+  'Páginas 21–22 · Polaroides (Parte 1)',
+  'Páginas 23–24 · Polaroides (Parte 2)',
+  'Páginas 25–26 · Carta & Abra Quando',
+  'Páginas 27–28 · Motivos & Surpresas',
+  'Páginas 29–30 · Encerramento & 2027',
   'Contracapa',
 ];
 
@@ -378,48 +385,146 @@ export function App() {
         back: <DedicationBookPage />,
       },
       {
-        id: 'sheet-1-toc-timeline',
+        id: 'sheet-1-toc-timeline1',
         front: <TocBookPage onJumpToSheet={riffleToSheet} />,
-        back: <TimelineBookPage />,
+        back: <TimelineBeforeBookPage onJumpToSheet={riffleToSheet} />,
       },
       {
-        id: 'sheet-2-story-1-2',
-        front: (
-          <StoryChapterBookPage
-            chapter={albumData.storyChapters[0]}
-            side="right"
-            pageNumber={4}
-          />
-        ),
+        id: 'sheet-2-timeline2-cap1',
+        front: <TimelineDatingBookPage onJumpToSheet={riffleToSheet} />,
         back: (
           <StoryChapterBookPage
-            chapter={albumData.storyChapters[1]}
+            chapter={albumData.storyChapters[0]}
             side="left"
             pageNumber={5}
           />
         ),
       },
       {
-        id: 'sheet-3-story-3-4',
+        id: 'sheet-3-cap2-cap3',
         front: (
           <StoryChapterBookPage
-            chapter={albumData.storyChapters[2]}
+            chapter={albumData.storyChapters[1]}
             side="right"
             pageNumber={6}
           />
         ),
         back: (
           <StoryChapterBookPage
-            chapter={albumData.storyChapters[3]}
+            chapter={albumData.storyChapters[2]}
             side="left"
             pageNumber={7}
           />
         ),
       },
       {
-        id: 'sheet-4-sky-polaroid1',
+        id: 'sheet-4-cap4-cap5',
+        front: (
+          <StoryChapterBookPage
+            chapter={albumData.storyChapters[3]}
+            side="right"
+            pageNumber={8}
+          />
+        ),
+        back: (
+          <StoryChapterBookPage
+            chapter={albumData.storyChapters[4]}
+            side="left"
+            pageNumber={9}
+          />
+        ),
+      },
+      {
+        id: 'sheet-5-cap6-cap7',
+        front: (
+          <StoryChapterBookPage
+            chapter={albumData.storyChapters[5]}
+            side="right"
+            pageNumber={10}
+          />
+        ),
+        back: (
+          <StoryChapterBookPage
+            chapter={albumData.storyChapters[6]}
+            side="left"
+            pageNumber={11}
+          />
+        ),
+      },
+      {
+        id: 'sheet-6-cap8-cap9',
+        front: (
+          <StoryChapterBookPage
+            chapter={albumData.storyChapters[7]}
+            side="right"
+            pageNumber={12}
+          />
+        ),
+        back: (
+          <StoryChapterBookPage
+            chapter={albumData.storyChapters[8]}
+            side="left"
+            pageNumber={13}
+          />
+        ),
+      },
+      {
+        id: 'sheet-7-cap10-cap11',
+        front: (
+          <StoryChapterBookPage
+            chapter={albumData.storyChapters[9]}
+            side="right"
+            pageNumber={14}
+          />
+        ),
+        back: (
+          <StoryChapterBookPage
+            chapter={albumData.storyChapters[10]}
+            side="left"
+            pageNumber={15}
+          />
+        ),
+      },
+      {
+        id: 'sheet-8-cap12-cap13',
+        front: (
+          <StoryChapterBookPage
+            chapter={albumData.storyChapters[11]}
+            side="right"
+            pageNumber={16}
+          />
+        ),
+        back: (
+          <StoryChapterBookPage
+            chapter={albumData.storyChapters[12]}
+            side="left"
+            pageNumber={17}
+          />
+        ),
+      },
+      {
+        id: 'sheet-9-cap14-cap15',
+        front: (
+          <StoryChapterBookPage
+            chapter={albumData.storyChapters[13]}
+            side="right"
+            pageNumber={18}
+          />
+        ),
+        back: (
+          <StoryChapterBookPage
+            chapter={albumData.storyChapters[14]}
+            side="left"
+            pageNumber={19}
+          />
+        ),
+      },
+      {
+        id: 'sheet-10-sky-polaroid1',
         front: (
           <ConstellationBookPage
+            side="right"
+            pageNumber={20}
             onShootingStar={() => setShootingSignal((n) => n + 1)}
           />
         ),
@@ -427,19 +532,19 @@ export function App() {
           <PolaroidsBookPage
             items={albumData.polaroids.slice(0, 2)}
             side="left"
-            pageNumber={9}
+            pageNumber={21}
             title="Nossas Polaroides"
             subtitle="Toque nas fotos para ler o verso"
           />
         ),
       },
       {
-        id: 'sheet-5-polaroid2-3',
+        id: 'sheet-11-polaroid2-3',
         front: (
           <PolaroidsBookPage
             items={albumData.polaroids.slice(2, 4)}
             side="right"
-            pageNumber={10}
+            pageNumber={22}
             title="Mais Lembranças"
             subtitle="Cada clique guarda uma história"
           />
@@ -448,38 +553,38 @@ export function App() {
           <PolaroidsBookPage
             items={albumData.polaroids.slice(4, 6)}
             side="left"
-            pageNumber={11}
+            pageNumber={23}
             title="Momentos Espontâneos"
             subtitle="Toque para virar a foto"
           />
         ),
       },
       {
-        id: 'sheet-6-polaroid4-letter',
+        id: 'sheet-12-polaroid4-letter',
         front: (
           <PolaroidsBookPage
             items={albumData.polaroids.slice(6, 8)}
             side="right"
-            pageNumber={12}
+            pageNumber={24}
             title="Rumo aos 2 Anos"
             subtitle="Nossas memórias favoritas"
           />
         ),
-        back: <WaxLetterBookPage />,
+        back: <WaxLetterBookPage side="left" pageNumber={25} />,
       },
       {
-        id: 'sheet-7-openwhen-reasons',
-        front: <OpenWhenBookPage />,
-        back: <ReasonsBookPage />,
+        id: 'sheet-13-openwhen-reasons',
+        front: <OpenWhenBookPage side="right" pageNumber={26} />,
+        back: <ReasonsBookPage side="left" pageNumber={27} />,
       },
       {
-        id: 'sheet-8-surprises-closing',
-        front: <SurprisesBookPage />,
-        back: <ClosingBookPage />,
+        id: 'sheet-14-surprises-closing',
+        front: <SurprisesBookPage side="right" pageNumber={28} />,
+        back: <ClosingBookPage side="left" pageNumber={29} />,
       },
       {
-        id: 'sheet-9-future-backcover',
-        front: <BlankFutureBookPage />,
+        id: 'sheet-15-future-backcover',
+        front: <BlankFutureBookPage side="right" pageNumber={30} />,
         back: <BackCoverPage />,
       },
     ],
@@ -819,7 +924,7 @@ export function App() {
         className="pointer-events-none fixed inset-x-0 bottom-2.5 z-30 flex justify-center text-center sm:bottom-3.5"
       >
         <p className="font-serif text-sm italic tracking-wide text-[#F5EFE6]/95 drop-shadow-[0_2px_8px_rgba(0,0,0,0.85)] sm:text-base lg:text-[17px]">
-          18 páginas · {albumData.polaroids.length} polaroides · 2 anos de história
+          30 páginas · {albumData.polaroids.length} polaroides · 2 anos de história
         </p>
       </motion.div>
 

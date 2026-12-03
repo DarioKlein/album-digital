@@ -222,11 +222,17 @@ function MiniDateRoulette() {
   );
 }
 
-export function SurprisesBookPage() {
+export function SurprisesBookPage({
+  side = 'right',
+  pageNumber = 22,
+}: {
+  side?: 'left' | 'right';
+  pageNumber?: number;
+}) {
   const [mode, setMode] = useState<'scratch' | 'roulette'>('scratch');
 
   return (
-    <BookPageFrame side="right" pageNumber={16} runningHeader="Enfeites & Surpresas">
+    <BookPageFrame side={side} pageNumber={pageNumber} runningHeader="Enfeites & Surpresas">
       <div className="flex h-full flex-col justify-center space-y-4 text-center">
         <div>
           <p className="text-[10px] uppercase tracking-[0.24em] text-[#8B6A2B]">
@@ -268,11 +274,17 @@ export function SurprisesBookPage() {
   );
 }
 
-export function ClosingBookPage() {
+export function ClosingBookPage({
+  side = 'right',
+  pageNumber = 24,
+}: {
+  side?: 'left' | 'right';
+  pageNumber?: number;
+}) {
   const { couple, closingPhoto } = albumData;
 
   return (
-    <BookPageFrame side="left" pageNumber={17} runningHeader="Encerramento">
+    <BookPageFrame side={side} pageNumber={pageNumber} runningHeader="Encerramento">
       <div className="flex h-full flex-col items-center justify-center space-y-3 text-center">
         <p className="text-[10px] uppercase tracking-[0.25em] text-[#8B6A2B]">
           Fim do Volume I
@@ -305,13 +317,19 @@ export function ClosingBookPage() {
   );
 }
 
-export function BlankFutureBookPage() {
+export function BlankFutureBookPage({
+  side = 'right',
+  pageNumber = 30,
+}: {
+  side?: 'left' | 'right';
+  pageNumber?: number;
+}) {
   return (
-    <BookPageFrame side="right" pageNumber={18} runningHeader="Próximos Capítulos">
+    <BookPageFrame side={side} pageNumber={pageNumber} runningHeader="Próximos Capítulos">
       <div className="lined-paper flex h-full flex-col items-center justify-center px-4 py-6 text-center">
         <div className="space-y-3">
           <p className="font-hand text-2xl text-[#5A4738]">
-            Páginas em branco reservadas para os nossos próximos anos juntos…
+            Páginas em branco reservadas para 2027, nosso casamento, nossos filhos e tudo o que Deus preparar para nós…
           </p>
           <p className="text-[11px] italic text-[#7B5D28]">
             (A história continua todos os dias)

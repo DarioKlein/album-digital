@@ -5,8 +5,12 @@ import { BookPageFrame } from '../BookOrnaments';
 
 export function ConstellationBookPage({
   onShootingStar,
+  side = 'left',
+  pageNumber = 23,
 }: {
   onShootingStar: () => void;
+  side?: 'left' | 'right';
+  pageNumber?: number;
 }) {
   const [selectedId, setSelectedId] = useState(albumData.constellations[0].id);
   const selected =
@@ -14,7 +18,7 @@ export function ConstellationBookPage({
     albumData.constellations[0];
 
   return (
-    <BookPageFrame side="right" pageNumber={8} runningHeader="O Céu de Nós">
+    <BookPageFrame side={side} pageNumber={pageNumber} runningHeader="O Céu de Nós">
       <div className="space-y-2.5">
         <div className="flex items-center justify-between gap-2">
           <div>
