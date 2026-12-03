@@ -639,7 +639,7 @@ export function App() {
         ),
         back: (
           <PolaroidsBookPage
-            items={albumData.polaroids.slice(0, 2)}
+            items={albumData.polaroids.slice(0, 6)}
             side="left"
             pageNumber={21}
             title="Nossas Polaroides"
@@ -651,7 +651,7 @@ export function App() {
         id: 'sheet-11-polaroid2-3',
         front: (
           <PolaroidsBookPage
-            items={albumData.polaroids.slice(2, 4)}
+            items={albumData.polaroids.slice(6, 12)}
             side="right"
             pageNumber={22}
             title="Mais Lembranças"
@@ -660,7 +660,7 @@ export function App() {
         ),
         back: (
           <PolaroidsBookPage
-            items={albumData.polaroids.slice(4, 6)}
+            items={albumData.polaroids.slice(12, 18)}
             side="left"
             pageNumber={23}
             title="Momentos Espontâneos"
@@ -672,7 +672,7 @@ export function App() {
         id: 'sheet-12-polaroid4-letter',
         front: (
           <PolaroidsBookPage
-            items={albumData.polaroids.slice(6, 8)}
+            items={albumData.polaroids.slice(18, 24)}
             side="right"
             pageNumber={24}
             title="Rumo aos 2 Anos"

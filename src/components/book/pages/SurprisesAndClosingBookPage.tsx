@@ -298,6 +298,7 @@ export function ClosingBookPage({
             src={closingPhoto.src}
             label={closingPhoto.label}
             hint={closingPhoto.hint}
+            objectPosition={closingPhoto.objectPosition}
             aspectClass="aspect-[16/10]"
             className="rounded"
             zoomable

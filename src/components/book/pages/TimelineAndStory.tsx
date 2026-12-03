@@ -366,7 +366,7 @@ function ChapterPolaroidGallery({
                 )}
 
                 <img
-                  src={activeLightboxPhoto.src}
+                  src={activeLightboxPhoto.fullSrc ?? activeLightboxPhoto.src}
                   alt={activeLightboxPhoto.label}
                   className="max-h-[78vh] max-w-[78vw] rounded-lg object-contain"
                 />
