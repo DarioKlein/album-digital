@@ -340,11 +340,11 @@ export const albumData = {
         hint: 'public/fotos/primeira-conversa.png',
       },
       paragraphs: [
-        'Nossa história começou em 17 de dezembro de 2023, em uma chácara em Cândido Mota. Foi a primeira vez que nossos olhares se cruzaram — sem ainda saber tudo o que Deus estava preparando para nós dois.',
-        'Dois dias depois, em 19 de dezembro, você mandou a primeira mensagem no Instagram. A partir dali, as conversas fluíram fácil e atravessaram o Natal e a virada para 2024.',
+        'Em 17 de dezembro de 2023, numa chácara em Cândido Mota, o destino sussurrou o nosso nome. Nossos olhares se cruzaram em silêncio — sem ainda imaginar o milagre silencioso que Deus começava a escrever.',
+        'Dois dias depois, em 19 de dezembro, chegou a sua primeira mensagem no Instagram. A conversa fluiu como quem já se conhecia de outra vida, atravessando o Natal e 2024.',
       ],
       noteLabel: 'Cândido Mota · SP',
-      noteText: '“17/12/2023: o dia em que tudo começou.”',
+      noteText: '“17/12/2023: o instante em que a minha vida ganhou outra cor.”',
     },
     {
       id: 'cap-2',
@@ -371,11 +371,11 @@ export const albumData = {
         },
       ],
       paragraphs: [
-        'Em fevereiro, por erros meus, acabamos nos afastando e ficamos mais de um mês sem conversar. Eu confesso que já não esperava receber uma mensagem sua tão cedo.',
-        'Até que chegou o meu aniversário, em 15 de março, e você apareceu no WhatsApp me desejando parabéns. Pedi desculpas por tudo, voltamos a nos falar todos os dias e viramos verdadeiros melhores amigos — os famosos “bests”.',
+        'Em fevereiro, por erros meus, o silêncio se instalou entre nós por mais de um mês. Doía imaginar que eu pudesse ter deixado escapar quem já morava no meu coração.',
+        'Até que chegou o meu aniversário, em 15 de março, e a sua mensagem no WhatsApp iluminou tudo outra vez. Pedi perdão de coração aberto, voltamos a nos falar todos os dias e nos tornamos inseparáveis — os “bests”.',
       ],
       noteLabel: 'O melhor presente',
-      noteText: 'Uma mensagem de aniversário que mudou o rumo da nossa história.',
+      noteText: 'Um parabéns sincero que reacendeu a nossa história inteira.',
     },
     {
       id: 'cap-3',
@@ -410,11 +410,11 @@ export const albumData = {
         },
       ],
       paragraphs: [
-        'Cumpri minha promessa e, em 13 de abril de 2024, fui até a sua cidade e à sua casa pela primeira vez para conhecer seus pais e sua família.',
-        'Você e sua família me receberam de um jeito tão acolhedor — e você preparou coisas tão gostosas com tanto carinho — que naquele dia eu me apaixonei de verdade por você, pela sua beleza e pelo seu cuidado. Foi ali também que tiramos nossas primeiras fotos juntos.',
+        'Cumpri minha promessa e, em 13 de abril de 2024, atravessei a estrada até a sua cidade para conhecer o seu lar, seus pais e o abraço da sua família.',
+        'Fui recebido com tanto carinho — e com cada detalhe gostoso que você preparou com as próprias mãos — que naquele dia o meu coração se rendeu por inteiro à sua beleza e à sua doçura. Ali nasceram nossas primeiras fotos e um amor sem volta.',
       ],
       noteLabel: '13 de Abril',
-      noteText: 'O dia em que descobri que você era única no mundo.',
+      noteText: 'O dia em que percebi que não havia ninguém no mundo como você.',
     },
     {
       id: 'cap-4',
@@ -443,11 +443,11 @@ export const albumData = {
         },
       ],
       paragraphs: [
-        'Em maio, tomei coragem, liguei para você, me declarei e disse que te amava — pedindo para começarmos o nosso rolinho e tentar construir algo nosso. Você aceitou, e começamos a viver esse sentimento guardadinho, ainda em segredo de todos.',
-        'No final daquele mês, você veio para Cândido Mota e, em 31 de maio de 2024, na casa da sua avó, aconteceu o nosso primeiro beijo.',
+        'Em maio, reuni toda a coragem do peito, liguei para você e confessei que te amava — pedindo uma chance para vivermos o nosso primeiro capítulo juntos. Você aceitou, e guardamos esse sentimento lindo em segredo do mundo.',
+        'No fim daquele mês, você veio para Cândido Mota e, em 31 de maio de 2024, na casa da sua avó, o nosso primeiro beijo fez o tempo parar por inteiro.',
       ],
       noteLabel: '31/05/2024',
-      noteText: 'Nosso segredo favorito virou realidade naquele beijo.',
+      noteText: 'Nosso segredo mais bonito ganhou vida naquele primeiro beijo.',
     },
     {
       id: 'cap-5',
@@ -462,11 +462,11 @@ export const albumData = {
         objectPosition: 'center 32%',
       },
       paragraphs: [
-        'Entre junho e julho passamos por um momento difícil: você ficou confusa e acabou terminando o nosso rolinho. Durante suas férias lá no Sul, quase sem nos falar, cheguei a achar que tinha te perdido para sempre.',
-        'Mas no seu aniversário, em 28 de julho, quis te mostrar o quanto te amava e te presenteei com aquela bolsinha branca que você ama até hoje. Depois da minha declaração, você veio até mim, nos perdoamos e voltamos juntos — muito mais certos do que queríamos.',
+        'Entre junho e julho, o medo falou mais alto e você encerrou o nosso começo. Durante as suas férias no Sul, no silêncio dos dias sem você, senti o peso amargo de quase perder o grande amor da minha vida.',
+        'No seu aniversário, em 28 de julho, entreguei meu coração naquela bolsinha branca que você guarda até hoje. Depois da minha declaração, você voltou para os meus braços, nos perdoamos e recomeçamos — com a certeza de quem nasceu para ficar.',
       ],
       noteLabel: '28/07/2024',
-      noteText: 'Quando o amor falou mais alto que o medo.',
+      noteText: 'Quando o amor falou mais alto que o medo e a saudade.',
     },
     {
       id: 'cap-6',
@@ -508,11 +508,11 @@ export const albumData = {
         },
       ],
       paragraphs: [
-        'Em novembro de 2024 eu já tinha certeza: comprei nossas alianças e deixei tudo acertado com os seus pais. Ainda passamos por um último susto no fim do mês por erros meus, mas seu perdão no dia seguinte provou o tamanho do que estávamos construindo.',
-        'E então chegou 7 de dezembro de 2024: preparei uma cestinha linda na sua casa e fiz o pedido oficial. O dia em que você disse sim e a nossa história ganhou alianças.',
+        'Em novembro de 2024, eu já tinha certeza de você: escolhi nossas alianças e pedi a bênção dos seus pais. Mesmo após um último tropeço meu no fim do mês, o seu perdão no dia seguinte revelou a grandeza do amor que construíamos.',
+        'Então chegou 7 de dezembro de 2024: preparei uma cestinha na sua casa e fiz o pedido com o coração acelerado. Você disse sim — e o nosso amor enfim ganhou alianças.',
       ],
       noteLabel: '★ 07/12/2024 ★',
-      noteText: 'Oficialmente namorados — o começo dos nossos 2 anos.',
+      noteText: 'O “sim” mais bonito da minha vida — o início dos nossos 2 anos.',
     },
     {
       id: 'cap-7',
@@ -565,11 +565,11 @@ export const albumData = {
         },
       ],
       paragraphs: [
-        'Em 8 de fevereiro de 2025 fomos para Bauru no nosso primeiro “4 é par” com seu irmão e a Pamela — primeira trilha juntos, shopping e cinema, tudo pela primeira vez em um dia incrível.',
-        'Em 1º de março, fizemos nossa primeira viagem a São Paulo (no apê do seu irmão, congregando pela primeira vez no Brás e na Água Rasa). E em 15 de março comemoramos meu primeiro aniversário como namorados numa pizzaria em Assis.',
+        'Em 8 de fevereiro de 2025, fomos a Bauru no nosso primeiro “4 é par” com seu irmão e a Pamela — nossa estreia em trilha, shopping e cinema, transformando um dia comum em pura magia.',
+        'Em 1º de março, veio a primeira viagem a São Paulo, no apê do seu irmão, congregando juntos no Brás e na Água Rasa. E em 15 de março, numa pizzaria em Assis, soprei as velinhas do meu primeiro aniversário ao seu lado.',
       ],
       noteLabel: 'Primeiras vezes',
-      noteText: 'Trilha, cinema, SP e pizza — colecionando estreias ao seu lado.',
+      noteText: 'Cada primeira vez ganhou brilho novo de mãos dadas com você.',
     },
     {
       id: 'cap-8',
@@ -610,11 +610,11 @@ export const albumData = {
         },
       ],
       paragraphs: [
-        'Em abril voltamos para São Paulo para o nosso primeiro show juntos: o stand-up do Jonathan Nemer! Rimos demais e ainda tiramos fotos com ele e com o Marcelinho Carioca, que também estava assistindo.',
-        'Já em 12 de junho de 2025, no nosso primeiro Dia dos Namorados, não pudemos estar juntos pessoalmente — mas fiz questão de mandar flores para você na escola, e ver o quanto você amou fez meu dia.',
+        'Em abril, voltamos a São Paulo para o nosso primeiro show juntos: o stand-up do Jonathan Nemer. Rimos até doer a barriga e ainda eternizamos a noite em fotos com ele e com o Marcelinho Carioca.',
+        'No nosso primeiro Dia dos Namorados, em 12 de junho de 2025, a distância nos impediu de nos abraçar — mas enviei flores para a sua escola, e ver seus olhos brilhando de surpresa encheu o meu peito de paz.',
       ],
       noteLabel: 'Abril & Junho · 2025',
-      noteText: 'De boas risadas em SP a flores surpresa no Dia dos Namorados.',
+      noteText: 'Entre gargalhadas em SP e flores que atravessaram a distância.',
     },
     {
       id: 'cap-9',
@@ -668,11 +668,11 @@ export const albumData = {
         },
       ],
       paragraphs: [
-        'Em 28 de julho de 2025 celebramos seus 17 anos — o primeiro aniversário seu que passamos juntos oficialmente namorando, comemorando cada detalhe da pessoa incrível que você é.',
-        'E quando fechou o ano, em 7 de dezembro de 2025, chegou nosso primeiro aniversário de namoro: preparei uma surpresa especial para você, e você me emocionou fazendo uma música para mim. Foi simplesmente inesquecível.',
+        'Em 28 de julho de 2025, celebrei os seus 17 anos — o primeiro aniversário seu oficialmente ao seu lado, agradecendo a Deus por cada traço da pessoa rara e luminosa que você é.',
+        'E em 7 de dezembro de 2025, completamos um ano de nós: preparei uma surpresa com todo o meu carinho, e você tocou o fundo da minha alma ao compor uma música para mim. Uma melodia que vou carregar para sempre.',
       ],
       noteLabel: '★ 1 Ano · 07/12/2025 ★',
-      noteText: 'Uma surpresa, uma música feita por você e 365 dias inesquecíveis.',
+      noteText: '365 dias de amor eternizados na música mais linda que já ouvi.',
     },
     {
       id: 'cap-10',
@@ -737,11 +737,11 @@ export const albumData = {
         },
       ],
       paragraphs: [
-        'No fim de 2025 passamos nosso primeiro fim de ano juntos e estreamos nosso primeiro moletom de casal — foi maravilhoso! Na virada, ficamos pela primeira vez juntos em uma chácara, com churrasquinho e vôlei na água inesquecível.',
-        'Gostamos tanto que em janeiro voltamos lá mais algumas vezes: teve ainda mais vôlei na piscina e até história de espírito à noite — misericórdia, kkkkkk!',
+        'Encerramos 2025 realizando sonhos simples e inesquecíveis: nosso primeiro fim de ano juntos e o primeiro moletom combinando. Na virada na chácara, entre churrasco e vôlei na água, cada risada parecia abraço de eternidade.',
+        'A paz ali foi tamanha que voltamos em janeiro para mais sol, piscina e até uma história de arrepiar à noite — rendendo sustos e gargalhadas sem fim.',
       ],
       noteLabel: 'Virada 2025 → 2026',
-      noteText: 'Moletom combinando, churrasco, vôlei na água e boas risadas.',
+      noteText: 'Moletom combinando, sol na chácara e a leveza de virar o ano com você.',
     },
     {
       id: 'cap-11',
@@ -782,11 +782,11 @@ export const albumData = {
         },
       ],
       paragraphs: [
-        'Em fevereiro de 2026 fomos com seu irmão e a Pamela para aquele lugarzinho sensacional: comemos bem, fizemos trilha, vimos cachoeira, descansamos na rede, conhecemos as casinhas e descemos na tirolesa!',
-        'Depois veio o meu segundo aniversário juntos (15/03): eu já achava que você não conseguiria vir, mas você apareceu nos últimos segundos e transformou o meu dia em algo maravilhoso.',
+        'Em fevereiro de 2026, embarcamos com seu irmão e a Pamela num refúgio encantador: trilha, cachoeira, descanso coladinho na rede, casinhas de conto e o vento no rosto descendo a tirolesa.',
+        'E no meu aniversário, em 15 de março, quando eu já aceitava que a saudade venceria o dia, você surgiu nos últimos segundos — e bastou o seu sorriso na porta para transformar tudo em festa.',
       ],
       noteLabel: 'Fev & Mar · 2026',
-      noteText: 'Aventura na tirolesa e a melhor aparição surpresa no meu aniversário.',
+      noteText: 'Adrenalina na tirolesa e a surpresa que salvou o meu aniversário.',
     },
     {
       id: 'cap-12',
@@ -827,11 +827,11 @@ export const albumData = {
         },
       ],
       paragraphs: [
-        'Em 12 de junho de 2026, nosso segundo Dia dos Namorados, mandei flores de novo na escola — dessa vez com um vasinho que você amou com força. No começo de julho participamos juntos do Projeto Férias em Cândido Mota: uma semana congregando lado a lado que renovou minhas forças e fortaleceu nossa união com Deus.',
-        'Ainda em julho assistimos juntos nossa primeira Copa do Mundo — uma montanha-russa de emoções torcendo pelo Brasilzão (mesmo com a derrota no fim!).',
+        'Em 12 de junho de 2026, no segundo Dia dos Namorados, mandei flores outra vez na escola — agora num vasinho que fez seu sorriso transbordar. No início de julho, o Projeto Férias em Cândido Mota foi um bálsamo: uma semana congregando lado a lado que renovou nossa fé em Deus.',
+        'Ainda em julho, vibramos juntos na nossa primeira Copa do Mundo — coração acelerado pelo Brasil e a certeza de que, contigo, até a derrota é leve.',
       ],
       noteLabel: 'Fé & Emoção',
-      noteText: 'Uma semana abençoada no Projeto Férias e nossa 1ª Copa juntos.',
+      noteText: 'Fé renovada no Projeto Férias e o coração batendo junto na Copa.',
     },
     {
       id: 'cap-13',
@@ -866,11 +866,11 @@ export const albumData = {
         },
       ],
       paragraphs: [
-        'Nas férias de julho você precisou viajar para o Sul sem mim, já que eu não tive férias. Foi muito triste ficar longe quando tudo o que mais queríamos era passar aquelas semanas juntos.',
-        'Mas logo chegou 28 de julho: o seu aniversário de 18 anos! Ver você virando uma adulta, uma mulher tão incrível, forte e espetacular, me encheu de orgulho e gratidão por caminhar ao seu lado.',
+        'Em julho, você precisou viajar para o Sul sem mim, enquanto eu não tinha férias. A casa e os dias pareceram vazios demais quando tudo o que eu desejava era ter você por perto.',
+        'Mas logo chegou 28 de julho e o desabrochar dos seus 18 anos. Contemplar você se tornando uma mulher tão forte, doce e luminosa me encheu de um orgulho sereno e de gratidão por caminhar ao seu lado.',
       ],
       noteLabel: '28/07/2026 · 18 Anos',
-      noteText: 'Você se tornou uma mulher espetacular — e eu te admiro cada dia mais.',
+      noteText: 'Aos 18 anos, você brilhou ainda mais — e meu orgulho só cresceu.',
     },
     {
       id: 'cap-14',
@@ -917,11 +917,11 @@ export const albumData = {
         },
       ],
       paragraphs: [
-        'Em 27 de setembro de 2026 tivemos o nosso primeiro date totalmente a sós, lá no Toy. Só nós dois curtindo sem nenhuma preocupação — foi simplesmente espetacular e inesquecível!',
-        'E para fechar o ano, em novembro, fomos pela primeira vez ao parque de diversões e depois saímos em um “4 é par” com o Gustavo e a namorada dele. Nos divertimos demais — e mesmo sem termos tirado fotos naquele dia, cada risada ficou gravada na memória.',
+        'Em 27 de setembro de 2026, vivemos o nosso primeiro date inteiramente a sós, no Toy. Sem pressa, sem ruído — apenas nós dois, o seu sorriso à mesa e a paz de estarmos juntos.',
+        'E em novembro, fechamos o ano com alma de criança: nossa primeira vez no parque de diversões e um “4 é par” inesquecível com o Gustavo e a namorada dele. Faltaram fotos naquele dia, mas cada gargalhada ficou tatuada na memória.',
       ],
       noteLabel: 'Set & Nov · 2026',
-      noteText: 'Date inesquecível no Toy e diversão sem fim no parque.',
+      noteText: 'Nosso refúgio a sós no Toy e risadas eternas sob as luzes do parque.',
     },
     {
       id: 'cap-15',
@@ -957,11 +957,11 @@ export const albumData = {
         },
       ],
       paragraphs: [
-        '2026 foi um ano pesado e cheio de provas: distância, falta de tempo, minha faculdade, seus vestibulares e minhas lutas na congregação — onde quase parei, mas você foi minha força e minha estrutura para não desistir.',
-        'Vencemos tudo juntos graças a Deus! Que venha 2027 com meu primeiro emprego na área, sua faculdade, nossa fé firme e, no tempo de Deus, nosso casamento e nossos filhos.',
+        '2026 nos provou no fogo: distância, falta de tempo, minha faculdade, seus vestibulares e lutas na congregação em que quase desisti. Mas Deus colocou você como minha estrutura e abrigo para eu permanecer de pé.',
+        'Vencemos cada tempestade de mãos dadas! Que 2027 traga meu primeiro emprego na área e a sua faculdade — e que, no tempo perfeito de Deus, venham o nosso casamento e nossos filhos.',
       ],
       noteLabel: '★ 07/12/2026 · 2 Anos ★',
-      noteText: 'Se chegamos até aqui, foi porque lutamos juntos e com Deus.',
+      noteText: 'Vencemos cada prova porque caminhamos juntos e firmes com Deus.',
     },
   ] satisfies StoryChapter[],
 
