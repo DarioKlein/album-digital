@@ -23,6 +23,7 @@ import { albumData } from './data/albumData';
 import { useAudioPlayer } from './hooks/useAudioPlayer';
 import { BallroomBackdrop } from './components/BallroomBackdrop';
 import { SoundControl } from './components/SoundControl';
+import { StarfieldCanvas } from './components/StarfieldCanvas';
 import {
   Book3D,
   type BookDimensions,
@@ -59,27 +60,63 @@ const ZOOM_STEPS = [1, 1.35, 1.75] as const;
 
 const SPREAD_LABELS = [
   'Capa',
-  'Páginas 1–2 · Dedicatória & Sumário',
+  'Páginas 1–2 · Dedicatória e Sumário',
   'Páginas 3–4 · Nossa Linha do Tempo',
-  'Páginas 5–6 · Cap. I & Cap. II',
-  'Páginas 7–8 · Cap. III & Cap. IV',
-  'Páginas 9–10 · Cap. V & O Pedido ★',
-  'Páginas 11–12 · Cap. VII & Cap. VIII',
-  'Páginas 13–14 · 1 Ano & Virada na Chácara',
-  'Páginas 15–16 · Tirolesa, Projeto Férias & Copa',
-  'Páginas 17–18 · 18 Anos, Toya & Parque',
-  'Páginas 19–20 · 2 Anos ★ & O Céu de Nós',
+  'Páginas 5–6 · O primeiro olhar · O reencontro',
+  'Páginas 7–8 · Quando me apaixonei · O primeiro beijo',
+  'Páginas 9–10 · Fim e recomeço · O pedido ★',
+  'Páginas 11–12 · Trilha, Cinema e SP · Show e 1º Dia dos Namorados',
+  'Páginas 13–14 · 1º Ano ★ · Virada do ano',
+  'Páginas 15–16 · Aventuras · Projeto Férias e Copa',
+  'Páginas 17–18 · Seus 18 anos · Primeiro Date e Parque',
+  'Páginas 19–20 · Nossos dois anos ★ · O Céu de Nós',
   'Páginas 21–22 · Polaroides (Parte 1)',
   'Páginas 23–24 · Polaroides (Parte 2)',
-  'Páginas 25–26 · Carta & Abra Quando',
-  'Páginas 27–28 · Motivos & Surpresas',
-  'Páginas 29–30 · Encerramento & 2027',
+  'Páginas 25–26 · Carta · Abra Quando',
+  'Páginas 27–28 · Motivos · Surpresas',
+  'Páginas 29–30 · Encerramento · 2027',
+  'Contracapa',
+];
+
+const MOBILE_PAGE_LABELS = [
+  'Capa',
+  'Página 1 · Dedicatória',
+  'Página 2 · Sumário',
+  'Página 3 · Linha do Tempo I',
+  'Página 4 · Linha do Tempo II',
+  'Página 5 · O primeiro olhar',
+  'Página 6 · O reencontro',
+  'Página 7 · O dia em que eu me apaixonei',
+  'Página 8 · O primeiro beijo',
+  'Página 9 · Fim e recomeço',
+  'Página 10 · O pedido ★',
+  'Página 11 · Trilha, Cinema e São Paulo',
+  'Página 12 · Show e 1º Dia dos Namorados',
+  'Página 13 · Nosso Primeiro Ano ★',
+  'Página 14 · Moletom e virada do ano',
+  'Página 15 · Aventuras e Aniversário',
+  'Página 16 · Flores, Projeto Férias e Copa',
+  'Página 17 · Férias de julho e seus 18 anos',
+  'Página 18 · Primeiro Date e Parque',
+  'Página 19 · Lutas, fé e nossos dois anos ★',
+  'Página 20 · O Céu de Nós',
+  'Página 21 · Polaroides (1/4)',
+  'Página 22 · Polaroides (2/4)',
+  'Página 23 · Polaroides (3/4)',
+  'Página 24 · Polaroides (4/4)',
+  'Página 25 · Carta de Amor',
+  'Página 26 · Abra Quando…',
+  'Página 27 · Motivos',
+  'Página 28 · Surpresas',
+  'Página 29 · Encerramento',
+  'Página 30 · 2027 & Futuro',
   'Contracapa',
 ];
 
 export function App() {
   const [phase, setPhase] = useState<BookPhase>('intro');
   const [currentSheet, setCurrentSheet] = useState(0);
+  const [mobilePage, setMobilePage] = useState(0);
   const [shootingSignal, setShootingSignal] = useState(0);
   const [zoom, setZoom] = useState(1);
   const [pan, setPan] = useState({ x: 0, y: 0 });
@@ -122,9 +159,10 @@ export function App() {
   const introY = Math.round(viewport.h * 0.038);
 
   // Exact even-integer desktop dimensions so the book renders at native 1:1 DOM resolution
+  // Aproveita melhor telas Full HD (até 720px de altura) para leitura confortável sem scroll
   const openDims: BookDimensions = useMemo(() => {
-    const availH = Math.max(440, Math.min(600, viewport.h - 118));
-    const availW = Math.max(700, Math.min(960, viewport.w - 64));
+    const availH = Math.max(460, Math.min(720, viewport.h - 116));
+    const availW = Math.max(700, Math.min(1160, viewport.w - 64));
     const height = Math.floor(Math.min(availH, availW / (2 * BOOK_ASPECT)) / 2) * 2;
     const pageWidth = Math.floor((height * BOOK_ASPECT) / 2) * 2;
     return { pageWidth, height };
@@ -214,6 +252,25 @@ export function App() {
 
   const currentSheetRef = useRef(currentSheet);
   currentSheetRef.current = currentSheet;
+  const mobilePageRef = useRef(mobilePage);
+  mobilePageRef.current = mobilePage;
+  const prevIsMobileRef = useRef(isMobile);
+
+  const sheetToMobilePage = useCallback((sheet: number) => {
+    const totalSheets = SPREAD_LABELS.length - 1;
+    if (sheet <= 0) return 0;
+    if (sheet >= totalSheets) return MOBILE_PAGE_LABELS.length - 1;
+    return sheet * 2 - 1;
+  }, []);
+
+  useEffect(() => {
+    if (!prevIsMobileRef.current && isMobile) {
+      const synced = sheetToMobilePage(currentSheetRef.current);
+      mobilePageRef.current = synced;
+      setMobilePage(synced);
+    }
+    prevIsMobileRef.current = isMobile;
+  }, [isMobile, sheetToMobilePage]);
 
   const handleChangeSheet = useCallback(
     (next: number) => {
@@ -226,26 +283,60 @@ export function App() {
       }
       currentSheetRef.current = next;
       setCurrentSheet(next);
+      const syncedMobile = sheetToMobilePage(next);
+      mobilePageRef.current = syncedMobile;
+      setMobilePage(syncedMobile);
+    },
+    [audio, sheetToMobilePage, stopRiffle]
+  );
+
+  const handleChangeMobilePage = useCallback(
+    (nextPage: number) => {
+      stopRiffle();
+      const maxPage = MOBILE_PAGE_LABELS.length - 1;
+      const clamped = Math.max(0, Math.min(maxPage, nextPage));
+      const prev = mobilePageRef.current;
+      if (prev === 0 && clamped === 1) {
+        audio.playBookOpen();
+      } else if (prev !== clamped) {
+        audio.playPageTurn();
+      }
+      mobilePageRef.current = clamped;
+      setMobilePage(clamped);
+      const syncedSheet = Math.ceil(clamped / 2);
+      currentSheetRef.current = syncedSheet;
+      setCurrentSheet(syncedSheet);
     },
     [audio, stopRiffle]
   );
 
   const riffleToSheet = useCallback(
-    (target: number) => {
+    (target: number, targetMobilePage?: number) => {
       stopRiffle();
+      if (isMobile) {
+        const destPage = targetMobilePage ?? sheetToMobilePage(target);
+        if (destPage === mobilePageRef.current) return;
+        handleChangeMobilePage(destPage);
+        return;
+      }
+
       if (target === currentSheet) return;
       const step = target > currentSheet ? 1 : -1;
       let cursor = currentSheet;
       riffleTimerRef.current = window.setInterval(() => {
         cursor += step;
+        currentSheetRef.current = cursor;
         setCurrentSheet(cursor);
+        const syncedMobile = sheetToMobilePage(cursor);
+        mobilePageRef.current = syncedMobile;
+        setMobilePage(syncedMobile);
         audio.playPageTurn();
         if (cursor === target) {
           stopRiffle();
         }
       }, 150);
     },
-    [audio, currentSheet, stopRiffle]
+    [audio, currentSheet, handleChangeMobilePage, isMobile, sheetToMobilePage, stopRiffle]
   );
 
   /**
@@ -283,7 +374,10 @@ export function App() {
     stopRiffle();
     setZoom(1);
     setPan({ x: 0, y: 0 });
+    currentSheetRef.current = 0;
     setCurrentSheet(0);
+    mobilePageRef.current = 0;
+    setMobilePage(0);
     setPhase('intro');
     audio.resumeIntroMusic();
     if (!isMobile) {
@@ -338,10 +432,22 @@ export function App() {
   const handleCoverClick = useCallback(() => {
     if (phase === 'intro') {
       handleUntieAndOpen();
-    } else if (phase === 'open' && currentSheet === 0) {
-      handleChangeSheet(1);
+    } else if (phase === 'open' && (isMobile ? mobilePage === 0 : currentSheet === 0)) {
+      if (isMobile) {
+        handleChangeMobilePage(1);
+      } else {
+        handleChangeSheet(1);
+      }
     }
-  }, [currentSheet, handleChangeSheet, handleUntieAndOpen, phase]);
+  }, [
+    currentSheet,
+    handleChangeMobilePage,
+    handleChangeSheet,
+    handleUntieAndOpen,
+    isMobile,
+    mobilePage,
+    phase,
+  ]);
 
   const handleMouseMove = (e: MouseEvent<HTMLDivElement>) => {
     if (phase !== 'intro' && phase !== 'untying') return;
@@ -595,10 +701,19 @@ export function App() {
   useEffect(() => {
     if (phase !== 'open') return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'ArrowRight' && currentSheet < sheets.length) {
-        handleChangeSheet(currentSheet + 1);
-      } else if (e.key === 'ArrowLeft' && currentSheet > 0) {
-        handleChangeSheet(currentSheet - 1);
+      if (document.querySelector('[data-modal-open="true"]')) return;
+      if (e.key === 'ArrowRight') {
+        if (isMobile) {
+          if (mobilePage < sheets.length * 2 - 1) handleChangeMobilePage(mobilePage + 1);
+        } else if (currentSheet < sheets.length) {
+          handleChangeSheet(currentSheet + 1);
+        }
+      } else if (e.key === 'ArrowLeft') {
+        if (isMobile) {
+          if (mobilePage > 0) handleChangeMobilePage(mobilePage - 1);
+        } else if (currentSheet > 0) {
+          handleChangeSheet(currentSheet - 1);
+        }
       } else if (e.key === '+' || e.key === '=') {
         e.preventDefault();
         handleZoomIn();
@@ -616,10 +731,13 @@ export function App() {
     return () => window.removeEventListener('keydown', onKey);
   }, [
     currentSheet,
+    handleChangeMobilePage,
     handleChangeSheet,
     handleResetZoom,
     handleZoomIn,
     handleZoomOut,
+    isMobile,
+    mobilePage,
     phase,
     sheets.length,
     zoom,
@@ -629,6 +747,7 @@ export function App() {
   useEffect(() => {
     if (phase !== 'open') return;
     const onWheel = (e: WheelEvent) => {
+      if (document.querySelector('[data-modal-open="true"]')) return;
       if (e.ctrlKey || e.metaKey) {
         e.preventDefault();
         const delta = e.deltaY < 0 ? 0.15 : -0.15;
@@ -684,8 +803,30 @@ export function App() {
 
   const isIntroVisible = phase === 'intro' || phase === 'untying';
   const isReadingChromeVisible = phase === 'open';
-  const isFirst = currentSheet === 0;
-  const isLast = currentSheet === sheets.length;
+  const totalMobilePages = sheets.length * 2;
+  const isFirst = isMobile ? mobilePage === 0 : currentSheet === 0;
+  const isLast = isMobile ? mobilePage >= totalMobilePages - 1 : currentSheet === sheets.length;
+  const activeNavLabel = isMobile
+    ? MOBILE_PAGE_LABELS[mobilePage] ?? ''
+    : SPREAD_LABELS[currentSheet] ?? '';
+
+  const handleStepPrev = () => {
+    if (isFirst) return;
+    if (isMobile) {
+      handleChangeMobilePage(mobilePage - 1);
+    } else {
+      handleChangeSheet(currentSheet - 1);
+    }
+  };
+
+  const handleStepNext = () => {
+    if (isLast) return;
+    if (isMobile) {
+      handleChangeMobilePage(mobilePage + 1);
+    } else {
+      handleChangeSheet(currentSheet + 1);
+    }
+  };
 
   // Mobile responsive scale (mobile keeps its crisp 2D card presentation)
   const mobileOpenFitScale = Math.min(1, (viewport.h - 115) / 530);
@@ -704,8 +845,8 @@ export function App() {
       onMouseLeave={handleMouseLeave}
       className="linen-table relative flex h-dvh w-screen flex-col justify-between overflow-hidden px-4 py-3 text-[#F5EFE6] sm:px-8 sm:py-4"
     >
-      {/* Hidden shooting star signal counter */}
-      <span className="sr-only" data-shooting={shootingSignal} />
+      {/* Subtle Starfield & Shooting Stars Canvas during reading stage */}
+      <StarfieldCanvas shootingSignal={shootingSignal} visible={!isIntroVisible} />
 
       {/* Continuously Dissolving Enchanted Ballroom Layer (NO cut to black!) */}
       <BallroomBackdrop
@@ -890,10 +1031,12 @@ export function App() {
         <Book3D
           sheets={sheets}
           currentSheet={currentSheet}
+          mobilePage={mobilePage}
           phase={phase}
           introDims={introDims}
           openDims={openDims}
           onChangeSheet={handleChangeSheet}
+          onChangeMobilePage={handleChangeMobilePage}
         />
       </motion.main>
 
@@ -943,7 +1086,7 @@ export function App() {
       >
         <button
           type="button"
-          onClick={() => riffleToSheet(1)}
+          onClick={() => riffleToSheet(1, 2)}
           className="inline-flex items-center gap-1.5 text-xs font-medium text-[#D8D1C7] transition hover:text-[#E8C67D]"
         >
           <BookMarked className="h-3.5 w-3.5 text-[#E8C67D]" />
@@ -951,10 +1094,10 @@ export function App() {
         </button>
 
         <div className="flex flex-col items-center gap-1.5">
-          <div className="flex items-center gap-6">
+          <div className="flex items-center gap-4 sm:gap-6">
             <button
               type="button"
-              onClick={() => !isFirst && handleChangeSheet(currentSheet - 1)}
+              onClick={handleStepPrev}
               disabled={isFirst}
               aria-label="Página anterior"
               className="p-1 text-[#D8D1C7] transition hover:text-[#E8C67D] disabled:cursor-not-allowed disabled:opacity-30"
@@ -963,12 +1106,12 @@ export function App() {
             </button>
 
             <span className="min-w-[140px] text-center font-serif text-xs italic text-[#FAF5EC]/90 sm:text-sm">
-              {SPREAD_LABELS[currentSheet] ?? ''}
+              {activeNavLabel}
             </span>
 
             <button
               type="button"
-              onClick={() => !isLast && handleChangeSheet(currentSheet + 1)}
+              onClick={handleStepNext}
               disabled={isLast}
               aria-label="Próxima página"
               className="p-1 text-[#D8D1C7] transition hover:text-[#E8C67D] disabled:cursor-not-allowed disabled:opacity-30"
@@ -977,25 +1120,41 @@ export function App() {
             </button>
           </div>
 
-          <div className="flex items-center gap-1.5">
-            {SPREAD_LABELS.map((label, idx) => {
-              const active = idx === currentSheet;
-              return (
-                <button
-                  key={label}
-                  type="button"
-                  onClick={() => riffleToSheet(idx)}
-                  aria-label={label}
-                  title={label}
-                  className={`w-[2px] rounded-full transition-all ${
-                    active
-                      ? 'h-3.5 bg-[#E8C67D]'
-                      : 'h-2 bg-white/25 hover:bg-[#E8C67D]/60'
-                  }`}
+          {isMobile ? (
+            <div className="flex items-center gap-2">
+              <div className="h-1 w-32 overflow-hidden rounded-full bg-white/15">
+                <div
+                  className="h-full rounded-full bg-[#E8C67D] transition-all duration-300"
+                  style={{
+                    width: `${(mobilePage / Math.max(1, totalMobilePages - 1)) * 100}%`,
+                  }}
                 />
-              );
-            })}
-          </div>
+              </div>
+              <span className="text-[10px] tabular-nums text-[#B8B0A6]">
+                {mobilePage}/{totalMobilePages - 1}
+              </span>
+            </div>
+          ) : (
+            <div className="flex items-center gap-1.5">
+              {SPREAD_LABELS.map((label, idx) => {
+                const active = idx === currentSheet;
+                return (
+                  <button
+                    key={label}
+                    type="button"
+                    onClick={() => riffleToSheet(idx)}
+                    aria-label={label}
+                    title={label}
+                    className={`w-[2px] rounded-full transition-all ${
+                      active
+                        ? 'h-3.5 bg-[#E8C67D]'
+                        : 'h-2 bg-white/25 hover:bg-[#E8C67D]/60'
+                    }`}
+                  />
+                );
+              })}
+            </div>
+          )}
         </div>
 
         <SoundControl

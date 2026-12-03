@@ -18,6 +18,8 @@
 
   html {
     font-family: var(--font-sans);
+    font-variant-numeric: lining-nums;
+    font-feature-settings: "lnum" 1;
   }
 
   body {
@@ -59,15 +61,6 @@
   -webkit-font-smoothing: auto;
   -moz-osx-font-smoothing: auto;
   text-rendering: optimizeLegibility;
-}
-
-/* Hardcover midnight-indigo velvet/leather texture */
-.leather-cover {
-  background-color: #131830;
-  background-image:
-    radial-gradient(circle at 25% 20%, rgba(232, 198, 125, 0.14), transparent 55%),
-    radial-gradient(circle at 80% 85%, rgba(230, 168, 184, 0.08), transparent 50%),
-    linear-gradient(145deg, #1b2242 0%, #10152b 55%, #0a0d1c 100%);
 }
 
 /* Deep plum-indigo woven fabric/linen reading table */
@@ -142,16 +135,6 @@
   text-rendering: optimizeLegibility;
 }
 
-@keyframes gentleSway {
-  0%,
-  100% {
-    transform: rotate(-1.5deg);
-  }
-  50% {
-    transform: rotate(1.8deg);
-  }
-}
-
 @keyframes candleFlicker {
   0%,
   100% {
@@ -164,18 +147,6 @@
   }
 }
 
-@keyframes waterShimmer {
-  0%,
-  100% {
-    opacity: 0.35;
-    transform: scaleX(0.96);
-  }
-  50% {
-    opacity: 0.72;
-    transform: scaleX(1.04);
-  }
-}
-
 @keyframes fairyGlow {
   0%,
   100% {
@@ -185,18 +156,6 @@
   50% {
     opacity: 1;
     transform: scale(1.08);
-  }
-}
-
-@keyframes fireflyFloat {
-  0%,
-  100% {
-    transform: translate(0px, 0px);
-    opacity: 0.3;
-  }
-  50% {
-    transform: translate(8px, -14px);
-    opacity: 0.95;
   }
 }
 
@@ -218,26 +177,13 @@
   }
 }
 
-.animate-sway {
-  animation: gentleSway 6.5s ease-in-out infinite;
-  transform-origin: top center;
-}
-
 .animate-candle {
   animation: candleFlicker 2.2s ease-in-out infinite;
   transform-origin: center bottom;
 }
 
-.animate-water {
-  animation: waterShimmer 4.5s ease-in-out infinite;
-}
-
 .animate-fairy {
   animation: fairyGlow 3.2s ease-in-out infinite;
-}
-
-.animate-firefly {
-  animation: fireflyFloat 5.5s ease-in-out infinite;
 }
 
 .animate-ribbon-sheen {

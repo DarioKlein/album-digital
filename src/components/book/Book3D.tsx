@@ -17,10 +17,12 @@ export interface BookDimensions {
 interface Book3DProps {
   sheets: BookSheet[];
   currentSheet: number;
+  mobilePage: number;
   phase: BookPhase;
   introDims: BookDimensions;
   openDims: BookDimensions;
   onChangeSheet: (sheet: number) => void;
+  onChangeMobilePage: (page: number) => void;
 }
 
 /**
@@ -32,14 +34,24 @@ interface Book3DProps {
 export function Book3D({
   sheets,
   currentSheet,
+  mobilePage,
   phase,
   introDims,
   openDims,
   onChangeSheet,
+  onChangeMobilePage,
 }: Book3DProps) {
   const [isMobile, setIsMobile] = useState(false);
   const [turningIndex, setTurningIndex] = useState<number | null>(null);
   const prevSheetRef = useRef(currentSheet);
+  const prevMobilePageRef = useRef(mobilePage);
+  const mobileDirectionRef = useRef(1);
+  const touchStartRef = useRef<{ x: number; y: number; ignored: boolean } | null>(null);
+
+  if (mobilePage !== prevMobilePageRef.current) {
+    mobileDirectionRef.current = mobilePage > prevMobilePageRef.current ? 1 : -1;
+    prevMobilePageRef.current = mobilePage;
+  }
 
   useEffect(() => {
     const check = () => setIsMobile(window.innerWidth < 860);
@@ -69,14 +81,24 @@ export function Book3D({
     onChangeSheet(clamped);
   };
 
-  // Mobile single-page book fallback
+  // Mobile single-page book fallback (acessa todas as 32 faces: Capa, p. 1..30 e Contracapa)
   if (isMobile) {
     const pages: ReactNode[] = [];
     sheets.forEach((s) => {
       pages.push(s.front);
       pages.push(s.back);
     });
-    const mobilePageIdx = Math.min(pages.length - 1, currentSheet * 2);
+    const lastMobileIdx = pages.length - 1;
+    const mobilePageIdx = Math.max(0, Math.min(lastMobileIdx, mobilePage));
+    const isFrontCover = mobilePageIdx === 0;
+    const isBackCover = mobilePageIdx === lastMobileIdx;
+    const dir = mobileDirectionRef.current;
+
+    const handleMobileTurn = (nextPage: number) => {
+      const clamped = Math.max(0, Math.min(lastMobileIdx, nextPage));
+      if (clamped === mobilePageIdx) return;
+      onChangeMobilePage(clamped);
+    };
 
     return (
       <div
@@ -86,18 +108,68 @@ export function Book3D({
             '--book-w': 'min(390px, calc(100vw - 32px))',
           } as CSSProperties
         }
+        onTouchStart={(e) => {
+          if (phase !== 'open' || e.touches.length !== 1) return;
+          const target = e.target as HTMLElement | null;
+          const ignored = Boolean(target?.closest('canvas, button, a, input'));
+          touchStartRef.current = {
+            x: e.touches[0].clientX,
+            y: e.touches[0].clientY,
+            ignored,
+          };
+        }}
+        onTouchEnd={(e) => {
+          const start = touchStartRef.current;
+          touchStartRef.current = null;
+          if (!start || start.ignored || phase !== 'open' || e.changedTouches.length !== 1) return;
+          const dx = e.changedTouches[0].clientX - start.x;
+          const dy = e.changedTouches[0].clientY - start.y;
+          if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+            if (dx < 0 && mobilePageIdx < lastMobileIdx) {
+              handleMobileTurn(mobilePageIdx + 1);
+            } else if (dx > 0 && mobilePageIdx > 0) {
+              handleMobileTurn(mobilePageIdx - 1);
+            }
+          }
+        }}
         className="book-perspective relative mx-auto w-full max-w-[390px]"
       >
         <AnimatePresence mode="wait">
           <motion.div
             key={mobilePageIdx}
-            initial={{ opacity: 0, rotateY: 22, scale: 0.97 }}
+            initial={{ opacity: 0, rotateY: dir > 0 ? 18 : -18, scale: 0.97 }}
             animate={{ opacity: 1, rotateY: 0, scale: 1 }}
-            exit={{ opacity: 0, rotateY: -22, scale: 0.97 }}
-            transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-            className="h-[520px] w-full overflow-visible rounded-2xl border border-[#E8C67D]/35 shadow-[0_25px_60px_rgba(0,0,0,0.85)]"
+            exit={{ opacity: 0, rotateY: dir > 0 ? -18 : 18, scale: 0.97 }}
+            transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
+            className={`relative h-[520px] w-full rounded-2xl border border-[#E8C67D]/35 shadow-[0_25px_60px_rgba(0,0,0,0.85)] ${
+              isFrontCover ? 'overflow-visible' : 'overflow-hidden'
+            }`}
           >
             {pages[mobilePageIdx]}
+
+            {/* Corner peel triggers on mobile inner pages */}
+            {phase === 'open' && !isFrontCover && !isBackCover && (
+              <>
+                <button
+                  type="button"
+                  onClick={() => handleMobileTurn(mobilePageIdx - 1)}
+                  aria-label="Voltar para página anterior"
+                  title="Voltar página"
+                  className="group absolute bottom-0 left-0 z-30 h-11 w-11 cursor-pointer overflow-hidden"
+                >
+                  <span className="absolute bottom-0 left-0 h-0 w-0 border-b-[22px] border-r-[22px] border-b-[#DFD0B2]/90 border-r-transparent shadow-sm transition-all duration-300 group-hover:border-b-[30px] group-hover:border-r-[30px]" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleMobileTurn(mobilePageIdx + 1)}
+                  aria-label="Virar para próxima página"
+                  title="Virar página"
+                  className="group absolute bottom-0 right-0 z-30 h-11 w-11 cursor-pointer overflow-hidden"
+                >
+                  <span className="absolute bottom-0 right-0 h-0 w-0 border-b-[22px] border-l-[22px] border-b-[#DFD0B2]/90 border-l-transparent shadow-sm transition-all duration-300 group-hover:border-b-[30px] group-hover:border-l-[30px]" />
+                </button>
+              </>
+            )}
           </motion.div>
         </AnimatePresence>
       </div>

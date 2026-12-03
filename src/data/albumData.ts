@@ -12,6 +12,7 @@ export interface PhotoSlotData {
   src: string;
   label: string;
   hint: string;
+  objectPosition?: string;
 }
 
 export interface TimelineItem {
@@ -22,6 +23,7 @@ export interface TimelineItem {
   era: 'before' | 'dating';
   highlight?: boolean;
   chapterSheetIndex?: number;
+  chapterPageNumber?: number;
 }
 
 export interface StoryChapter {
@@ -31,6 +33,8 @@ export interface StoryChapter {
   title: string;
   dateLabel: string;
   photo: PhotoSlotData;
+  /** Opcional: quando preenchido com 2+ fotos, exibe 2 polaroides lado a lado (e carrossel se 3+). */
+  photos?: PhotoSlotData[];
   paragraphs: string[];
   noteLabel: string;
   noteText: string;
@@ -83,6 +87,7 @@ export interface TocEntry {
   title: string;
   pagesLabel: string;
   sheetIndex: number;
+  mobilePage: number;
 }
 
 export const albumData = {
@@ -134,6 +139,7 @@ export const albumData = {
       title: 'O primeiro olhar',
       description: 'Nos conhecemos pela primeira vez em uma chácara em Cândido Mota (SP).',
       chapterSheetIndex: 3,
+      chapterPageNumber: 5,
     },
     {
       id: 't2',
@@ -142,6 +148,7 @@ export const albumData = {
       title: 'A primeira mensagem',
       description: 'Você mandou mensagem no Instagram e viramos o ano conversando sem parar.',
       chapterSheetIndex: 3,
+      chapterPageNumber: 5,
     },
     {
       id: 't3',
@@ -150,6 +157,7 @@ export const albumData = {
       title: 'O reencontro & bests',
       description: 'Depois do afastamento em fevereiro, seu parabéns no WhatsApp nos uniu de novo.',
       chapterSheetIndex: 3,
+      chapterPageNumber: 6,
     },
     {
       id: 't4',
@@ -158,6 +166,7 @@ export const albumData = {
       title: 'Primeira visita à sua casa',
       description: 'Conheci sua família, me apaixonei pelo seu cuidado e tiramos nossas primeiras fotos.',
       chapterSheetIndex: 4,
+      chapterPageNumber: 7,
     },
     {
       id: 't5',
@@ -166,6 +175,7 @@ export const albumData = {
       title: 'Declaração & primeiro beijo',
       description: 'Depois de nos declararmos em maio, nosso primeiro beijo aconteceu na casa da sua avó.',
       chapterSheetIndex: 4,
+      chapterPageNumber: 8,
     },
     {
       id: 't6',
@@ -174,6 +184,7 @@ export const albumData = {
       title: 'A bolsinha branca & a volta',
       description: 'No seu aniversário, a bolsinha branca e o nosso amor nos trouxeram de volta mais decididos.',
       chapterSheetIndex: 5,
+      chapterPageNumber: 9,
     },
     {
       id: 't7',
@@ -182,6 +193,7 @@ export const albumData = {
       title: 'Alianças & perdão',
       description: 'Comprei nossas alianças, conversei com seus pais e o perdão nos fez seguir mais fortes.',
       chapterSheetIndex: 5,
+      chapterPageNumber: 10,
     },
 
     // Parte II: Nosso Namoro (07 Dez 2024 – 07 Dez 2026)
@@ -193,6 +205,7 @@ export const albumData = {
       title: 'O Pedido de Namoro',
       description: 'Com uma cestinha especial na sua casa, começou oficialmente o nosso namoro!',
       chapterSheetIndex: 5,
+      chapterPageNumber: 10,
     },
     {
       id: 't9',
@@ -201,6 +214,7 @@ export const albumData = {
       title: 'Bauru, São Paulo & Assis',
       description: 'Trilha e cinema em Bauru, 1ª viagem a SP (Brás/Água Rasa) e pizzaria no meu aniversário.',
       chapterSheetIndex: 6,
+      chapterPageNumber: 11,
     },
     {
       id: 't10',
@@ -209,6 +223,7 @@ export const albumData = {
       title: 'Stand-up em SP & flores na escola',
       description: 'Show do Jonathan Nemer (+ Marcelinho Carioca) e flores no 1º Dia dos Namorados.',
       chapterSheetIndex: 6,
+      chapterPageNumber: 12,
     },
     {
       id: 't11',
@@ -217,6 +232,7 @@ export const albumData = {
       title: 'Seus 17 anos juntos',
       description: 'O primeiro aniversário seu comemorado oficialmente ao seu lado como seu namorado.',
       chapterSheetIndex: 7,
+      chapterPageNumber: 13,
     },
     {
       id: 't12',
@@ -226,6 +242,7 @@ export const albumData = {
       title: '1 Ano de Namoro',
       description: 'Surpresa especial e a música linda que você fez para mim — inesquecível.',
       chapterSheetIndex: 7,
+      chapterPageNumber: 13,
     },
     {
       id: 't13',
@@ -234,6 +251,7 @@ export const albumData = {
       title: 'Moletom de casal & virada na chácara',
       description: 'Nosso primeiro fim de ano juntos, churrasco, vôlei na água e até susto à noite!',
       chapterSheetIndex: 7,
+      chapterPageNumber: 14,
     },
     {
       id: 't14',
@@ -242,6 +260,7 @@ export const albumData = {
       title: 'Cachoeira, tirolesa & surpresa',
       description: 'Trilha, rede e tirolesa com seu irmão + você aparecendo nos últimos segundos no meu niver.',
       chapterSheetIndex: 8,
+      chapterPageNumber: 15,
     },
     {
       id: 't15',
@@ -250,6 +269,7 @@ export const albumData = {
       title: 'Vasinho de flores, Projeto Férias & Copa',
       description: 'Flores na escola, semana congregando em Cândido Mota e nossa 1ª Copa juntos.',
       chapterSheetIndex: 8,
+      chapterPageNumber: 16,
     },
     {
       id: 't16',
@@ -258,6 +278,7 @@ export const albumData = {
       title: 'Seus 18 anos',
       description: 'Depois da saudade das férias no Sul, você completou 18 anos — uma mulher espetacular.',
       chapterSheetIndex: 9,
+      chapterPageNumber: 17,
     },
     {
       id: 't17',
@@ -266,6 +287,7 @@ export const albumData = {
       title: 'Date no Toya & parque de diversões',
       description: 'Nosso 1º date a sós no Toya (27/09) e parque + “4 é par” com o Gustavo em novembro.',
       chapterSheetIndex: 9,
+      chapterPageNumber: 18,
     },
     {
       id: 't18',
@@ -275,6 +297,7 @@ export const albumData = {
       title: '2 Anos de Namoro',
       description: 'Superamos todas as lutas de 2026 com fé e amor — que venha 2027 e o nosso futuro!',
       chapterSheetIndex: 10,
+      chapterPageNumber: 19,
     },
   ] satisfies TimelineItem[],
 
@@ -283,12 +306,12 @@ export const albumData = {
       id: 'cap-1',
       roman: 'I',
       chapterLabel: 'Capítulo I',
-      title: 'O primeiro olhar & a primeira mensagem',
+      title: 'O primeiro olhar',
       dateLabel: '17 – 19 Dez 2023',
       photo: {
-        src: '',
-        label: 'Chácara & início',
-        hint: 'public/fotos/cap-01-comeco.jpg',
+        src: '/fotos/primeira-conversa-card.png',
+        label: 'Primeira conversa · 19/12/2023',
+        hint: 'public/fotos/primeira-conversa.png',
       },
       paragraphs: [
         'Nossa história começou em 17 de dezembro de 2023, em uma chácara em Cândido Mota. Foi a primeira vez que nossos olhares se cruzaram — sem ainda saber tudo o que Deus estava preparando para nós dois.',
@@ -301,13 +324,26 @@ export const albumData = {
       id: 'cap-2',
       roman: 'II',
       chapterLabel: 'Capítulo II',
-      title: 'O reencontro & melhores amigos',
+      title: 'O reencontro',
       dateLabel: '15 Mar 2024',
       photo: {
-        src: '',
-        label: 'Voltando a conversar',
-        hint: 'public/fotos/cap-02-bests.jpg',
+        src: '/fotos/reencontro-01-card.png',
+        label: 'Melhores amigos do ano',
+        hint: 'public/fotos/reencontro-01.png',
       },
+      photos: [
+        {
+          src: '/fotos/reencontro-01-card.png',
+          label: 'Bests do ano',
+          hint: 'public/fotos/reencontro-01.png',
+        },
+        {
+          src: '/fotos/reencontro-02.jpeg',
+          label: 'De mãos dadas',
+          hint: 'public/fotos/reencontro-02.jpeg',
+          objectPosition: 'center 75%',
+        },
+      ],
       paragraphs: [
         'Em fevereiro, por erros meus, acabamos nos afastando e ficamos mais de um mês sem conversar. Eu confesso que já não esperava receber uma mensagem sua tão cedo.',
         'Até que chegou o meu aniversário, em 15 de março, e você apareceu no WhatsApp me desejando parabéns. Pedi desculpas por tudo, voltamos a nos falar todos os dias e viramos verdadeiros melhores amigos — os famosos “bests”.',
@@ -319,13 +355,34 @@ export const albumData = {
       id: 'cap-3',
       roman: 'III',
       chapterLabel: 'Capítulo III',
-      title: 'O dia em que me apaixonei',
+      title: 'O dia em que eu me apaixonei',
       dateLabel: '13 Abr 2024',
       photo: {
-        src: '',
+        src: '/fotos/primeiras-fotos-01.jpg',
         label: 'Nossas primeiras fotos',
-        hint: 'public/fotos/cap-03-primeira-visita.jpg',
+        hint: 'public/fotos/primeiras-fotos-01.jpg',
+        objectPosition: 'center 42%',
       },
+      photos: [
+        {
+          src: '/fotos/primeiras-fotos-01.jpg',
+          label: 'Primeira foto juntos',
+          hint: 'public/fotos/primeiras-fotos-01.jpg',
+          objectPosition: 'center 42%',
+        },
+        {
+          src: '/fotos/primeiras-fotos-02.jpg',
+          label: 'Na sua casa',
+          hint: 'public/fotos/primeiras-fotos-02.jpg',
+          objectPosition: 'center 42%',
+        },
+        {
+          src: '/fotos/primeiras-fotos-03.jpg',
+          label: 'Notas combinando',
+          hint: 'public/fotos/primeiras-fotos-03.jpg',
+          objectPosition: 'center',
+        },
+      ],
       paragraphs: [
         'Cumpri minha promessa e, em 13 de abril de 2024, fui até a sua cidade e à sua casa pela primeira vez para conhecer seus pais e sua família.',
         'Você e sua família me receberam de um jeito tão acolhedor — e você preparou coisas tão gostosas com tanto carinho — que naquele dia eu me apaixonei de verdade por você, pela sua beleza e pelo seu cuidado. Foi ali também que tiramos nossas primeiras fotos juntos.',
@@ -337,13 +394,28 @@ export const albumData = {
       id: 'cap-4',
       roman: 'IV',
       chapterLabel: 'Capítulo IV',
-      title: 'A declaração & nosso primeiro beijo',
+      title: 'O primeiro beijo',
       dateLabel: 'Maio · 31 Mai 2024',
       photo: {
-        src: '',
+        src: '/fotos/nosso-primeiro-beijo-01.jpg',
         label: 'Nosso primeiro beijo',
-        hint: 'public/fotos/cap-04-primeiro-beijo.jpg',
+        hint: 'public/fotos/nosso-primeiro-beijo-01.jpg',
+        objectPosition: 'center 78%',
       },
+      photos: [
+        {
+          src: '/fotos/nosso-primeiro-beijo-01.jpg',
+          label: 'Nosso primeiro beijo',
+          hint: 'public/fotos/nosso-primeiro-beijo-01.jpg',
+          objectPosition: 'center 78%',
+        },
+        {
+          src: '/fotos/nosso-primeiro-beijo-02.jpg',
+          label: 'Sorriso depois',
+          hint: 'public/fotos/nosso-primeiro-beijo-02.jpg',
+          objectPosition: 'center 52%',
+        },
+      ],
       paragraphs: [
         'Em maio, tomei coragem, liguei para você, me declarei e disse que te amava — pedindo para começarmos o nosso rolinho e tentar construir algo nosso. Você aceitou, e começamos a viver esse sentimento guardadinho, ainda em segredo de todos.',
         'No final daquele mês, você veio para Cândido Mota e, em 31 de maio de 2024, na casa da sua avó, aconteceu o nosso primeiro beijo.',
@@ -355,12 +427,13 @@ export const albumData = {
       id: 'cap-5',
       roman: 'V',
       chapterLabel: 'Capítulo V',
-      title: 'A bolsinha branca & a nossa volta',
+      title: 'Fim e recomeço',
       dateLabel: '28 Jul 2024',
       photo: {
-        src: '',
-        label: 'Presente de aniversário',
-        hint: 'public/fotos/cap-05-bolsinha-branca.jpg',
+        src: '/fotos/bolsinha-branca.jpeg',
+        label: 'A bolsinha branca',
+        hint: 'public/fotos/bolsinha-branca.jpeg',
+        objectPosition: 'center 32%',
       },
       paragraphs: [
         'Entre junho e julho passamos por um momento difícil: você ficou confusa e acabou terminando o nosso rolinho. Durante suas férias lá no Sul, quase sem nos falar, cheguei a achar que tinha te perdido para sempre.',
@@ -373,14 +446,41 @@ export const albumData = {
       id: 'cap-6',
       roman: 'VI',
       chapterLabel: 'Capítulo VI',
-      title: 'As alianças & o pedido de namoro',
+      title: 'O pedido',
       dateLabel: '07 Dez 2024',
       highlight: true,
       photo: {
-        src: '',
+        src: '/fotos/foto-pedido-namoro-02.png',
         label: 'O pedido de namoro',
-        hint: 'public/fotos/cap-06-pedido-namoro.jpg',
+        hint: 'public/fotos/foto-pedido-namoro-02.png',
+        objectPosition: 'center 45%',
       },
+      photos: [
+        {
+          src: '/fotos/foto-pedido-namoro-01.jpeg',
+          label: 'Nossas alianças',
+          hint: 'public/fotos/foto-pedido-namoro-01.jpeg',
+          objectPosition: 'center 52%',
+        },
+        {
+          src: '/fotos/foto-pedido-namoro-02.png',
+          label: 'O momento do pedido',
+          hint: 'public/fotos/foto-pedido-namoro-02.png',
+          objectPosition: 'center 45%',
+        },
+        {
+          src: '/fotos/foto-pedido-namoro-03.jpg',
+          label: 'Oficialmente namorados',
+          hint: 'public/fotos/foto-pedido-namoro-03.jpg',
+          objectPosition: 'center 38%',
+        },
+        {
+          src: '/fotos/foto-pedido-namoro-04.jpeg',
+          label: 'Alianças na mão',
+          hint: 'public/fotos/foto-pedido-namoro-04.jpeg',
+          objectPosition: 'center 48%',
+        },
+      ],
       paragraphs: [
         'Em novembro de 2024 eu já tinha certeza: comprei nossas alianças e deixei tudo acertado com os seus pais. Ainda passamos por um último susto no fim do mês por erros meus, mas seu perdão no dia seguinte provou o tamanho do que estávamos construindo.',
         'E então chegou 7 de dezembro de 2024: preparei uma cestinha linda na sua casa e fiz o pedido oficial. O dia em que você disse sim e a nossa história ganhou alianças.',
@@ -392,15 +492,54 @@ export const albumData = {
       id: 'cap-7',
       roman: 'VII',
       chapterLabel: 'Capítulo VII',
-      title: 'Bauru, São Paulo & Assis',
+      title: 'Trilha, Cinema e São Paulo',
       dateLabel: 'Fev – Mar 2025',
       photo: {
-        src: '',
-        label: 'Trilha, SP & pizzaria',
-        hint: 'public/fotos/cap-07-bauru-sp.jpg',
+        src: '/fotos/foto-trilha-01.jpg',
+        label: 'Trilha em Bauru',
+        hint: 'public/fotos/foto-trilha-01.jpg',
+        objectPosition: 'center 35%',
       },
+      photos: [
+        {
+          src: '/fotos/foto-trilha-01.jpg',
+          label: 'Trilha em Bauru',
+          hint: 'public/fotos/foto-trilha-01.jpg',
+          objectPosition: 'center 35%',
+        },
+        {
+          src: '/fotos/foto-trilha-02.jpeg',
+          label: 'Coração na trilha',
+          hint: 'public/fotos/foto-trilha-02.jpeg',
+          objectPosition: 'center 8%',
+        },
+        {
+          src: '/fotos/sao-paulo-01.jpg',
+          label: 'Noite em São Paulo',
+          hint: 'public/fotos/sao-paulo-01.jpg',
+          objectPosition: 'center 42%',
+        },
+        {
+          src: '/fotos/sao-paulo-02.jpg',
+          label: '1ª viagem a SP',
+          hint: 'public/fotos/sao-paulo-02.jpg',
+          objectPosition: 'center 45%',
+        },
+        {
+          src: '/fotos/sao-paulo-03.jpg',
+          label: 'Congregando no Brás',
+          hint: 'public/fotos/sao-paulo-03.jpg',
+          objectPosition: 'center 45%',
+        },
+        {
+          src: '/fotos/pizzaria-01.jpeg',
+          label: 'Parabéns em Assis',
+          hint: 'public/fotos/pizzaria-01.jpeg',
+          objectPosition: 'center 42%',
+        },
+      ],
       paragraphs: [
-        'Em 8 de fevereiro de 2025 fomos para Bauru no nosso primeiro “4 é par” com seu irmão e a namorada dele — primeira trilha juntos, shopping e cinema, tudo pela primeira vez em um dia incrível.',
+        'Em 8 de fevereiro de 2025 fomos para Bauru no nosso primeiro “4 é par” com seu irmão e a Pamela — primeira trilha juntos, shopping e cinema, tudo pela primeira vez em um dia incrível.',
         'Em 1º de março, fizemos nossa primeira viagem a São Paulo (no apê do seu irmão, congregando pela primeira vez no Brás e na Água Rasa). E em 15 de março comemoramos meu primeiro aniversário como namorados numa pizzaria em Assis.',
       ],
       noteLabel: 'Primeiras vezes',
@@ -410,7 +549,7 @@ export const albumData = {
       id: 'cap-8',
       roman: 'VIII',
       chapterLabel: 'Capítulo VIII',
-      title: 'Risadas em SP & flores na escola',
+      title: 'Show e 1º Dia dos Namorados',
       dateLabel: 'Abr – Jun 2025',
       photo: {
         src: '',
@@ -428,7 +567,7 @@ export const albumData = {
       id: 'cap-9',
       roman: 'IX',
       chapterLabel: 'Capítulo IX',
-      title: 'Seus 17 anos & nosso 1º ano juntos',
+      title: 'Nosso Primeiro Ano e a Sua Música',
       dateLabel: 'Jul – Dez 2025',
       highlight: true,
       photo: {
@@ -447,7 +586,7 @@ export const albumData = {
       id: 'cap-10',
       roman: 'X',
       chapterLabel: 'Capítulo X',
-      title: 'Moletom de casal & virada na chácara',
+      title: 'Moletom de casal e virada do ano',
       dateLabel: 'Dez 2025 – Jan 2026',
       photo: {
         src: '',
@@ -465,7 +604,7 @@ export const albumData = {
       id: 'cap-11',
       roman: 'XI',
       chapterLabel: 'Capítulo XI',
-      title: 'Cachoeira, tirolesa & surpresa de março',
+      title: 'Aventuras e Aniversário',
       dateLabel: 'Fev – Mar 2026',
       photo: {
         src: '',
@@ -473,7 +612,7 @@ export const albumData = {
         hint: 'public/fotos/cap-11-tirolesa-aniversario.jpg',
       },
       paragraphs: [
-        'Em fevereiro de 2026 fomos com seu irmão e a namorada dele para aquele lugarzinho sensacional: comemos bem, fizemos trilha, vimos cachoeira, descansamos na rede, conhecemos as casinhas e descemos na tirolesa!',
+        'Em fevereiro de 2026 fomos com seu irmão e a Pamela para aquele lugarzinho sensacional: comemos bem, fizemos trilha, vimos cachoeira, descansamos na rede, conhecemos as casinhas e descemos na tirolesa!',
         'Depois veio o meu segundo aniversário juntos (15/03): eu já achava que você não conseguiria vir, mas você apareceu nos últimos segundos e transformou o meu dia em algo maravilhoso.',
       ],
       noteLabel: 'Fev & Mar · 2026',
@@ -483,7 +622,7 @@ export const albumData = {
       id: 'cap-12',
       roman: 'XII',
       chapterLabel: 'Capítulo XII',
-      title: 'Vasinho de flores, Projeto Férias & Copa',
+      title: 'Flores, Projeto Férias e Copa do Mundo',
       dateLabel: 'Jun – Jul 2026',
       photo: {
         src: '',
@@ -501,7 +640,7 @@ export const albumData = {
       id: 'cap-13',
       roman: 'XIII',
       chapterLabel: 'Capítulo XIII',
-      title: 'A saudade do Sul & seus 18 anos',
+      title: 'Férias de julho e seus 18 anos',
       dateLabel: '28 Jul 2026',
       photo: {
         src: '',
@@ -519,7 +658,7 @@ export const albumData = {
       id: 'cap-14',
       roman: 'XIV',
       chapterLabel: 'Capítulo XIV',
-      title: 'Date no Toya, parque & 4 é par',
+      title: 'Primeiro Date e Parque de diversões',
       dateLabel: 'Set – Nov 2026',
       photo: {
         src: '',
@@ -537,7 +676,7 @@ export const albumData = {
       id: 'cap-15',
       roman: 'XV',
       chapterLabel: 'Capítulo XV',
-      title: '2026: Lutas, Fé & Nossos 2 Anos',
+      title: 'Lutas, fé e nossos dois anos',
       dateLabel: '07 Dez 2026',
       highlight: true,
       photo: {
@@ -855,14 +994,14 @@ export const albumData = {
 };
 
 export const BOOK_TOC: TocEntry[] = [
-  { roman: 'I', title: 'Dedicatória', pagesLabel: 'p. 1', sheetIndex: 1 },
-  { roman: 'II', title: 'Nossa Linha do Tempo', pagesLabel: 'p. 3–4', sheetIndex: 2 },
-  { roman: 'III', title: 'Antes do “Sim” (2023–2024)', pagesLabel: 'p. 5–9', sheetIndex: 3 },
-  { roman: 'IV', title: 'O Pedido de Namoro ★', pagesLabel: 'p. 10', sheetIndex: 5 },
-  { roman: 'V', title: 'Nosso Primeiro Ano (2025)', pagesLabel: 'p. 11–13', sheetIndex: 6 },
-  { roman: 'VI', title: 'Nosso Segundo Ano (2026)', pagesLabel: 'p. 14–19', sheetIndex: 7 },
-  { roman: 'VII', title: 'O Céu da Nossa História', pagesLabel: 'p. 20', sheetIndex: 10 },
-  { roman: 'VIII', title: 'Álbum de Polaroides', pagesLabel: 'p. 21–24', sheetIndex: 11 },
-  { roman: 'IX', title: 'Carta de Amor & Abra Quando', pagesLabel: 'p. 25–26', sheetIndex: 13 },
-  { roman: 'X', title: 'Motivos, Surpresas & 2027', pagesLabel: 'p. 27–30', sheetIndex: 14 },
+  { roman: 'I', title: 'Dedicatória', pagesLabel: 'p. 1', sheetIndex: 1, mobilePage: 1 },
+  { roman: 'II', title: 'Nossa Linha do Tempo', pagesLabel: 'p. 3–4', sheetIndex: 2, mobilePage: 3 },
+  { roman: 'III', title: 'Antes do “Sim” (2023–2024)', pagesLabel: 'p. 5–9', sheetIndex: 3, mobilePage: 5 },
+  { roman: 'IV', title: 'O Pedido de Namoro ★', pagesLabel: 'p. 10', sheetIndex: 5, mobilePage: 10 },
+  { roman: 'V', title: 'Nosso Primeiro Ano (2025)', pagesLabel: 'p. 11–13', sheetIndex: 6, mobilePage: 11 },
+  { roman: 'VI', title: 'Nosso Segundo Ano (2026)', pagesLabel: 'p. 14–19', sheetIndex: 7, mobilePage: 14 },
+  { roman: 'VII', title: 'O Céu da Nossa História', pagesLabel: 'p. 20', sheetIndex: 10, mobilePage: 20 },
+  { roman: 'VIII', title: 'Álbum de Polaroides', pagesLabel: 'p. 21–24', sheetIndex: 11, mobilePage: 21 },
+  { roman: 'IX', title: 'Carta de Amor & Abra Quando', pagesLabel: 'p. 25–26', sheetIndex: 13, mobilePage: 25 },
+  { roman: 'X', title: 'Motivos, Surpresas & 2027', pagesLabel: 'p. 27–30', sheetIndex: 14, mobilePage: 27 },
 ];

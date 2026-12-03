@@ -62,7 +62,7 @@ export function BookPageFrame({
   children,
 }: BookPageFrameProps) {
   return (
-    <div className="book-paper relative flex h-full w-full flex-col justify-between overflow-hidden px-5 py-4 sm:px-7 sm:py-5">
+    <div className="book-paper relative flex h-full w-full flex-col justify-between overflow-hidden px-5 py-3.5 sm:px-7 sm:py-4">
       {/* Spine gutter shadow */}
       <div
         aria-hidden="true"
@@ -83,8 +83,8 @@ export function BookPageFrame({
         <span>{side === 'right' ? runningHeader ?? '2 Anos de Nós' : ''}</span>
       </div>
 
-      {/* Main page content */}
-      <div className="relative z-20 my-2 flex-1 overflow-y-auto pr-0.5">
+      {/* Main page content — strictly no internal scrollbar like a real printed page */}
+      <div className="relative z-20 my-2 min-h-0 flex-1 overflow-hidden">
         {children}
       </div>
 

@@ -33,7 +33,7 @@ export function PolaroidsBookPage({
           <p className="text-[11px] italic text-[#6D563B]">{subtitle}</p>
         </div>
 
-        <div className="grid flex-1 grid-cols-1 gap-3 sm:grid-cols-2">
+        <div className="grid flex-1 grid-cols-1 content-center gap-3 sm:grid-cols-2 sm:gap-4">
           {items.map((item) => {
             const isFlipped = Boolean(flippedIds[item.id]);
             return (
@@ -50,7 +50,7 @@ export function PolaroidsBookPage({
                     toggleFlip(item.id);
                   }
                 }}
-                className="perspective-1000 group relative h-[185px] cursor-pointer transition-transform duration-300 hover:z-20 hover:scale-[1.03]"
+                className="perspective-1000 group relative h-[170px] cursor-pointer transition-transform duration-300 hover:z-20 hover:scale-[1.03] sm:h-[200px] 2xl:h-[260px]"
               >
                 {/* Washi tape strip */}
                 <span
@@ -69,12 +69,12 @@ export function PolaroidsBookPage({
                       src={item.src}
                       label={item.title}
                       hint={item.hint}
-                      aspectClass="h-[118px] w-full"
+                      aspectClass="min-h-0 flex-1 w-full"
                       className="rounded-xs"
                     />
                     <div className="flex items-end justify-between px-0.5 pt-1">
                       <div className="min-w-0">
-                        <p className="truncate font-hand text-base font-bold leading-none text-[#2B2119]">
+                        <p className="truncate pr-1.5 font-hand text-base font-bold leading-tight text-[#2B2119]">
                           {item.title}
                         </p>
                         <p className="truncate text-[9px] text-[#7B5D28]">

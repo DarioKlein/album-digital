@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ChevronLeft, ChevronRight, Mail, RotateCcw, Shuffle, X } from 'lucide-react';
 import { albumData, type OpenWhenItem } from '../../../data/albumData';
@@ -6,7 +7,7 @@ import { BookDivider, BookPageFrame } from '../BookOrnaments';
 
 export function WaxLetterBookPage({
   side = 'left',
-  pageNumber = 19,
+  pageNumber = 25,
 }: {
   side?: 'left' | 'right';
   pageNumber?: number;
@@ -62,29 +63,29 @@ export function WaxLetterBookPage({
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0 }}
-              className="flex h-full flex-col justify-between rounded-xl border border-[#9E7732]/40 bg-[#FFFDF8]/85 p-4 shadow-inner"
+              className="flex h-full w-full flex-col rounded-xl border border-[#9E7732]/40 bg-[#FFFDF8]/85 p-3.5 shadow-inner 2xl:p-5"
             >
-              <div className="flex items-center justify-between border-b border-[#9E7732]/20 pb-2">
+              <div className="flex items-center justify-between border-b border-[#9E7732]/20 pb-1.5">
                 <span className="font-serif text-xs font-semibold uppercase tracking-widest text-[#8B6A2B]">
                   {letter.dateLabel}
                 </span>
                 <button
                   type="button"
                   onClick={() => setOpened(false)}
-                  className="inline-flex items-center gap-1 rounded-full border border-[#9E7732]/30 px-2.5 py-0.5 text-[10px] text-[#5A4738] hover:bg-[#9E7732]/10"
+                  className="inline-flex cursor-pointer items-center gap-1 rounded-full border border-[#9E7732]/30 px-2.5 py-0.5 text-[10px] text-[#5A4738] hover:bg-[#9E7732]/10"
                 >
                   <RotateCcw className="h-2.5 w-2.5" />
                   <span>Fechar</span>
                 </button>
               </div>
 
-              <div className="my-2 space-y-2.5 overflow-y-auto pr-1 font-serif text-[13.5px] leading-relaxed text-[#2B2119]">
+              <div className="mt-2.5 flex-1 space-y-2 overflow-hidden font-serif text-[12.5px] leading-[1.42] text-[#2B2119] 2xl:mt-3.5 2xl:space-y-3 2xl:text-[15px] 2xl:leading-[1.58]">
                 {letter.paragraphs.map((p, i) => (
                   <p key={i}>{p}</p>
                 ))}
               </div>
 
-              <div className="border-t border-[#9E7732]/20 pt-2 text-right">
+              <div className="mt-2 border-t border-[#9E7732]/20 pt-1.5 text-right">
                 <p className="font-serif text-xs italic text-[#6D563B]">
                   {letter.signature}
                 </p>
@@ -102,12 +103,70 @@ export function WaxLetterBookPage({
 
 export function OpenWhenBookPage({
   side = 'right',
-  pageNumber = 20,
+  pageNumber = 26,
 }: {
   side?: 'left' | 'right';
   pageNumber?: number;
 }) {
   const [selected, setSelected] = useState<OpenWhenItem | null>(null);
+
+  useEffect(() => {
+    if (!selected) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        e.stopPropagation();
+        setSelected(null);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown, true);
+    return () => window.removeEventListener('keydown', onKeyDown, true);
+  }, [selected]);
+
+  const modalPortal =
+    typeof document !== 'undefined'
+      ? createPortal(
+          <AnimatePresence>
+            {selected && (
+              <motion.div
+                data-modal-open="true"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                onClick={() => setSelected(null)}
+                className="fixed inset-0 z-[90] flex items-center justify-center bg-black/70 p-4 backdrop-blur-xs"
+              >
+                <motion.div
+                  initial={{ opacity: 0, scale: 0.92, y: 12 }}
+                  animate={{ opacity: 1, scale: 1, y: 0 }}
+                  exit={{ opacity: 0, scale: 0.92, y: 12 }}
+                  onClick={(e) => e.stopPropagation()}
+                  className="book-paper relative w-full max-w-md rounded-2xl border-2 border-[#C9A04F] p-6 shadow-2xl"
+                >
+                  <button
+                    type="button"
+                    onClick={() => setSelected(null)}
+                    aria-label="Fechar cartinha"
+                    className="absolute right-3 top-3 cursor-pointer rounded-full p-1.5 text-[#5A4738] hover:bg-black/5"
+                  >
+                    <X className="h-4 w-4" />
+                  </button>
+                  <span className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#8B6A2B]">
+                    {selected.tag}
+                  </span>
+                  <h3 className="mt-1 font-serif text-2xl font-bold text-[#2B2119]">
+                    {selected.prompt}
+                  </h3>
+                  <p className="mt-3 font-serif text-base leading-relaxed text-[#3A2C20]">
+                    {selected.message}
+                  </p>
+                </motion.div>
+              </motion.div>
+            )}
+          </AnimatePresence>,
+          document.body
+        )
+      : null;
 
   return (
     <BookPageFrame side={side} pageNumber={pageNumber} runningHeader="Cartinhas de Lembrança">
@@ -122,21 +181,21 @@ export function OpenWhenBookPage({
           <BookDivider className="my-1.5" />
         </div>
 
-        <div className="grid grid-cols-2 gap-2.5">
+        <div className="grid grid-cols-2 gap-2.5 2xl:gap-3.5">
           {albumData.openWhenLetters.map((item) => (
             <button
               key={item.id}
               type="button"
               onClick={() => setSelected(item)}
-              className="group flex flex-col justify-between rounded-xl border border-[#9E7732]/35 bg-[#FAF4E6]/90 p-3 text-left shadow-xs transition hover:-translate-y-0.5 hover:border-[#8B6A2B] hover:shadow-md"
+              className="group flex cursor-pointer flex-col justify-between rounded-xl border border-[#9E7732]/35 bg-[#FAF4E6]/90 p-3 text-left shadow-xs transition hover:-translate-y-0.5 hover:border-[#8B6A2B] hover:shadow-md 2xl:min-h-[118px] 2xl:p-4"
             >
               <div className="flex w-full items-center justify-between">
-                <span className="rounded-full bg-[#9E7732]/15 px-2 py-0.5 text-[9px] font-semibold uppercase tracking-wider text-[#7A561A]">
+                <span className="rounded-full bg-[#9E7732]/15 px-2 py-0.5 text-[9px] font-semibold uppercase tracking-wider text-[#7A561A] 2xl:text-[10px]">
                   {item.tag}
                 </span>
-                <Mail className="h-3.5 w-3.5 text-[#9E7732] transition group-hover:scale-110" />
+                <Mail className="h-3.5 w-3.5 text-[#9E7732] transition group-hover:scale-110 2xl:h-4 2xl:w-4" />
               </div>
-              <p className="mt-2 font-serif text-sm font-semibold leading-snug text-[#2B2119]">
+              <p className="mt-2 font-serif text-sm font-semibold leading-snug text-[#2B2119] 2xl:text-[16px]">
                 {item.prompt}
               </p>
             </button>
@@ -148,51 +207,14 @@ export function OpenWhenBookPage({
         </p>
       </div>
 
-      {/* Modal over page */}
-      <AnimatePresence>
-        {selected && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={() => setSelected(null)}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-black/65 p-4 backdrop-blur-xs"
-          >
-            <motion.div
-              initial={{ opacity: 0, scale: 0.92, y: 12 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.92, y: 12 }}
-              onClick={(e) => e.stopPropagation()}
-              className="book-paper relative w-full max-w-md rounded-2xl border-2 border-[#C9A04F] p-6 shadow-2xl"
-            >
-              <button
-                type="button"
-                onClick={() => setSelected(null)}
-                aria-label="Fechar cartinha"
-                className="absolute right-3 top-3 rounded-full p-1.5 text-[#5A4738] hover:bg-black/5"
-              >
-                <X className="h-4 w-4" />
-              </button>
-              <span className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#8B6A2B]">
-                {selected.tag}
-              </span>
-              <h3 className="mt-1 font-serif text-2xl font-bold text-[#2B2119]">
-                {selected.prompt}
-              </h3>
-              <p className="mt-3 font-serif text-base leading-relaxed text-[#3A2C20]">
-                {selected.message}
-              </p>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      {modalPortal}
     </BookPageFrame>
   );
 }
 
 export function ReasonsBookPage({
   side = 'left',
-  pageNumber = 21,
+  pageNumber = 27,
 }: {
   side?: 'left' | 'right';
   pageNumber?: number;

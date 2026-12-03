@@ -21,9 +21,13 @@ interface ShootingStar {
 
 interface StarfieldCanvasProps {
   shootingSignal?: number;
+  visible?: boolean;
 }
 
-export function StarfieldCanvas({ shootingSignal = 0 }: StarfieldCanvasProps) {
+export function StarfieldCanvas({
+  shootingSignal = 0,
+  visible = true,
+}: StarfieldCanvasProps) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const shootingStarsRef = useRef<ShootingStar[]>([]);
 
@@ -31,18 +35,29 @@ export function StarfieldCanvas({ shootingSignal = 0 }: StarfieldCanvasProps) {
     if (shootingSignal > 0) {
       const w = window.innerWidth;
       const h = window.innerHeight;
+      // Primary bright shooting star streaking across the upper sky above the book
       shootingStarsRef.current.push({
-        x: Math.random() * w * 0.7 + w * 0.1,
-        y: Math.random() * h * 0.35 + 20,
-        vx: 7 + Math.random() * 4,
-        vy: 3.5 + Math.random() * 2.5,
-        len: 90 + Math.random() * 50,
+        x: Math.random() * w * 0.45 + w * 0.08,
+        y: Math.random() * h * 0.16 + 18,
+        vx: 9 + Math.random() * 4,
+        vy: 2.2 + Math.random() * 2,
+        len: 120 + Math.random() * 60,
         alpha: 1,
+      });
+      // Secondary softer companion streak
+      shootingStarsRef.current.push({
+        x: Math.random() * w * 0.4 + w * 0.25,
+        y: Math.random() * h * 0.25 + 40,
+        vx: 7.5 + Math.random() * 3.5,
+        vy: 3.4 + Math.random() * 2.2,
+        len: 85 + Math.random() * 45,
+        alpha: 0.85,
       });
     }
   }, [shootingSignal]);
 
   useEffect(() => {
+    if (!visible) return;
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
@@ -66,15 +81,15 @@ export function StarfieldCanvas({ shootingSignal = 0 }: StarfieldCanvasProps) {
     resize();
     window.addEventListener('resize', resize);
 
-    const starCount = Math.min(130, Math.floor((width * height) / 11000));
+    const starCount = Math.min(90, Math.floor((width * height) / 16000));
     const stars: Star[] = Array.from({ length: starCount }, () => ({
       x: Math.random() * width,
       y: Math.random() * height,
-      r: Math.random() * 1.6 + 0.4,
-      alpha: Math.random() * 0.6 + 0.25,
-      speed: Math.random() * 0.015 + 0.005,
+      r: Math.random() * 1.4 + 0.35,
+      alpha: Math.random() * 0.42 + 0.16,
+      speed: Math.random() * 0.014 + 0.004,
       phase: Math.random() * Math.PI * 2,
-      gold: Math.random() < 0.28,
+      gold: Math.random() < 0.45,
     }));
 
     let t = 0;
@@ -82,24 +97,9 @@ export function StarfieldCanvas({ shootingSignal = 0 }: StarfieldCanvasProps) {
       t += 1;
       ctx.clearRect(0, 0, width, height);
 
-      // Subtle midnight radial glow
-      const grad = ctx.createRadialGradient(
-        width * 0.5,
-        height * 0.35,
-        20,
-        width * 0.5,
-        height * 0.5,
-        Math.max(width, height) * 0.75
-      );
-      grad.addColorStop(0, 'rgba(26, 34, 72, 0.38)');
-      grad.addColorStop(0.55, 'rgba(13, 17, 38, 0.18)');
-      grad.addColorStop(1, 'rgba(8, 11, 22, 0)');
-      ctx.fillStyle = grad;
-      ctx.fillRect(0, 0, width, height);
-
       for (const s of stars) {
         const twinkle = 0.5 + 0.5 * Math.sin(t * s.speed + s.phase);
-        const opacity = s.alpha * (0.45 + 0.55 * twinkle);
+        const opacity = s.alpha * (0.4 + 0.6 * twinkle);
         ctx.beginPath();
         ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
         ctx.fillStyle = s.gold
@@ -113,19 +113,27 @@ export function StarfieldCanvas({ shootingSignal = 0 }: StarfieldCanvasProps) {
       for (const st of shootingStarsRef.current) {
         st.x += st.vx;
         st.y += st.vy;
-        st.alpha -= 0.016;
+        st.alpha -= 0.015;
         if (st.alpha > 0.02) {
           const tailX = st.x - st.vx * (st.len / 8);
           const tailY = st.y - st.vy * (st.len / 8);
           const lineGrad = ctx.createLinearGradient(st.x, st.y, tailX, tailY);
-          lineGrad.addColorStop(0, `rgba(255, 244, 214, ${st.alpha})`);
+          lineGrad.addColorStop(0, `rgba(255, 248, 224, ${st.alpha})`);
+          lineGrad.addColorStop(0.45, `rgba(232, 198, 125, ${(st.alpha * 0.6).toFixed(3)})`);
           lineGrad.addColorStop(1, 'rgba(232, 198, 125, 0)');
           ctx.strokeStyle = lineGrad;
-          ctx.lineWidth = 2;
+          ctx.lineWidth = 2.2;
+          ctx.lineCap = 'round';
           ctx.beginPath();
           ctx.moveTo(st.x, st.y);
           ctx.lineTo(tailX, tailY);
           ctx.stroke();
+
+          ctx.beginPath();
+          ctx.arc(st.x, st.y, 2.2, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(255, 252, 240, ${st.alpha})`;
+          ctx.fill();
+
           active.push(st);
         }
       }
@@ -140,13 +148,15 @@ export function StarfieldCanvas({ shootingSignal = 0 }: StarfieldCanvasProps) {
       cancelAnimationFrame(animId);
       window.removeEventListener('resize', resize);
     };
-  }, []);
+  }, [visible]);
+
+  if (!visible) return null;
 
   return (
     <canvas
       ref={canvasRef}
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 z-0"
+      className="pointer-events-none fixed inset-0 z-10"
     />
   );
 }

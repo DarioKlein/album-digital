@@ -551,7 +551,7 @@ function TocBottomFlourish() {
 export function TocBookPage({
   onJumpToSheet,
 }: {
-  onJumpToSheet: (sheetIndex: number) => void;
+  onJumpToSheet: (sheetIndex: number, mobilePage?: number) => void;
 }) {
   const { couple } = albumData;
 
@@ -586,12 +586,12 @@ export function TocBookPage({
           </div>
         </div>
 
-        <nav className="relative z-10 my-2 flex min-h-0 flex-1 flex-col justify-evenly overflow-y-auto pr-0.5">
+        <nav className="relative z-10 my-2 flex min-h-0 flex-1 flex-col justify-evenly overflow-hidden">
           {BOOK_TOC.map((entry) => (
             <button
               key={entry.roman}
               type="button"
-              onClick={() => onJumpToSheet(entry.sheetIndex)}
+              onClick={() => onJumpToSheet(entry.sheetIndex, entry.mobilePage)}
               className="group flex w-full items-baseline gap-1.5 rounded px-1.5 py-[2px] text-left transition hover:bg-[#9E7732]/12"
             >
               <span className="w-6 shrink-0 font-serif text-[11.5px] font-bold text-[#8B6A2B]">

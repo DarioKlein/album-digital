@@ -224,7 +224,7 @@ function MiniDateRoulette() {
 
 export function SurprisesBookPage({
   side = 'right',
-  pageNumber = 22,
+  pageNumber = 28,
 }: {
   side?: 'left' | 'right';
   pageNumber?: number;
@@ -275,8 +275,8 @@ export function SurprisesBookPage({
 }
 
 export function ClosingBookPage({
-  side = 'right',
-  pageNumber = 24,
+  side = 'left',
+  pageNumber = 29,
 }: {
   side?: 'left' | 'right';
   pageNumber?: number;
@@ -300,6 +300,7 @@ export function ClosingBookPage({
             hint={closingPhoto.hint}
             aspectClass="aspect-[16/10]"
             className="rounded"
+            zoomable
           />
         </div>
 

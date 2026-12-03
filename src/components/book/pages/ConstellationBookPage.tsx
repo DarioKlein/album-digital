@@ -1,21 +1,51 @@
 import { useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
 import { Sparkles } from 'lucide-react';
 import { albumData } from '../../../data/albumData';
 import { BookPageFrame } from '../BookOrnaments';
 
+interface LocalShootingStar {
+  id: number;
+  x1: number;
+  y1: number;
+  x2: number;
+  y2: number;
+}
+
 export function ConstellationBookPage({
   onShootingStar,
-  side = 'left',
-  pageNumber = 23,
+  side = 'right',
+  pageNumber = 20,
 }: {
   onShootingStar: () => void;
   side?: 'left' | 'right';
   pageNumber?: number;
 }) {
   const [selectedId, setSelectedId] = useState(albumData.constellations[0].id);
+  const [localStars, setLocalStars] = useState<LocalShootingStar[]>([]);
   const selected =
     albumData.constellations.find((c) => c.id === selectedId) ??
     albumData.constellations[0];
+
+  const handleTriggerShootingStar = () => {
+    onShootingStar();
+    const id = Date.now() + Math.random();
+    const startX = 40 + Math.random() * 240;
+    const startY = 22 + Math.random() * 90;
+    const dx = 230 + Math.random() * 140;
+    const dy = 95 + Math.random() * 75;
+    const star: LocalShootingStar = {
+      id,
+      x1: startX,
+      y1: startY,
+      x2: Math.min(620, startX + dx),
+      y2: Math.min(315, startY + dy),
+    };
+    setLocalStars((prev) => [...prev.slice(-3), star]);
+    window.setTimeout(() => {
+      setLocalStars((prev) => prev.filter((item) => item.id !== id));
+    }, 1050);
+  };
 
   return (
     <BookPageFrame side={side} pageNumber={pageNumber} runningHeader="O Céu de Nós">
@@ -32,8 +62,8 @@ export function ConstellationBookPage({
 
           <button
             type="button"
-            onClick={onShootingStar}
-            className="inline-flex items-center gap-1 rounded-full border border-[#9E7732]/50 bg-[#12172E] px-2.5 py-1 text-[10px] font-medium text-[#E8C67D] transition hover:scale-105"
+            onClick={handleTriggerShootingStar}
+            className="inline-flex cursor-pointer items-center gap-1 rounded-full border border-[#9E7732]/50 bg-[#12172E] px-2.5 py-1 text-[10px] font-medium text-[#E8C67D] transition hover:scale-105 active:scale-95"
           >
             <Sparkles className="h-3 w-3" />
             <span>Estrela cadente</span>
@@ -48,6 +78,20 @@ export function ConstellationBookPage({
             role="img"
             aria-label="Mapa de constelações interativo"
           >
+            <defs>
+              <linearGradient id="shootingStarTail" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stopColor="#FFE6A7" stopOpacity="0" />
+                <stop offset="65%" stopColor="#E8C67D" stopOpacity="0.55" />
+                <stop offset="100%" stopColor="#FFF8E1" stopOpacity="1" />
+              </linearGradient>
+              <filter id="shootingStarGlow" x="-50%" y="-50%" width="200%" height="200%">
+                <feGaussianBlur stdDeviation="2.5" result="blur" />
+                <feMerge>
+                  <feMergeNode in="blur" />
+                  <feMergeNode in="SourceGraphic" />
+                </feMerge>
+              </filter>
+            </defs>
             <circle
               cx="320"
               cy="170"
@@ -106,6 +150,40 @@ export function ConstellationBookPage({
                 </g>
               );
             })}
+
+            {/* Animated shooting stars streaking inside the constellation map */}
+            <AnimatePresence>
+              {localStars.map((st) => {
+                const angle =
+                  (Math.atan2(st.y2 - st.y1, st.x2 - st.x1) * 180) / Math.PI;
+                return (
+                  <motion.g
+                    key={st.id}
+                    initial={{ x: st.x1, y: st.y1, opacity: 0 }}
+                    animate={{
+                      x: st.x2,
+                      y: st.y2,
+                      opacity: [0, 1, 1, 0],
+                    }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: 0.92, ease: [0.16, 1, 0.3, 1] }}
+                    filter="url(#shootingStarGlow)"
+                  >
+                    <g transform={`rotate(${angle})`}>
+                      <rect
+                        x="-92"
+                        y="-1.4"
+                        width="92"
+                        height="2.8"
+                        rx="1.4"
+                        fill="url(#shootingStarTail)"
+                      />
+                      <circle cx="0" cy="0" r="3" fill="#FFFDF4" />
+                    </g>
+                  </motion.g>
+                );
+              })}
+            </AnimatePresence>
           </svg>
         </div>
 
